@@ -1,1089 +1,185 @@
-<!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Actify（アクティファイ）｜大学受験の学習コーチング塾</title>
-<meta name="description" content="大学受験の学習コーチング塾Actify。担当コーチのオンライン授業と学習管理アプリ「Actifyボード」で受験勉強を支えます。月額33,000〜97,000円（税込）の4プラン。入会金は各プランの月額1か月分です。公式LINEで無料相談を受け付けています。">
-<link rel="canonical" href="https://actify.moment-tokyo.jp/">
-<meta name="theme-color" content="#1764e8">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Actify（アクティファイ）｜大学受験の学習コーチング塾">
-<meta property="og:description" content="大学受験の学習コーチング塾Actify。担当コーチのオンライン授業と学習管理アプリ「Actifyボード」で受験勉強を支えます。月額33,000〜97,000円（税込）の4プラン。入会金は各プランの月額1か月分です。公式LINEで無料相談を受け付けています。">
-<link rel="icon" type="image/png" href="assets/site-01.png">
-
-<style>
-@font-face{font-family:'Noto Sans JP';font-style:normal;font-weight:400;font-display:swap;src:url(assets/site-02.woff2) format('woff2')}
-@font-face{font-family:'Noto Sans JP';font-style:normal;font-weight:500;font-display:swap;src:url(assets/site-03.woff2) format('woff2')}
-@font-face{font-family:'Noto Sans JP';font-style:normal;font-weight:700;font-display:swap;src:url(assets/site-04.woff2) format('woff2')}
-/* Actify サイト｜「サービスのご案内」と同じ配色・書体（紺の文字・青の強調・薄い青の囲み・Noto Sans JP） */
-:root {
-  --ink: #14223d; --sub: #56657d; --muted: #626e83; --line: #d9e2ee;
-  --blue: #1764e8; --blue-deep: #0d4fc4; --pale: #eef4ff; --pale-2: #f5f8fd; --tag-ink: #e9edf3;
-  --wrap: 1160px; --gutter: clamp(20px, 4vw, 48px);
-  --sec-y: clamp(72px, 9vw, 120px);
-  --header-h: 68px;
-}
-* { box-sizing: border-box; margin: 0; padding: 0 }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 12px); -webkit-text-size-adjust: 100% }
-body { font-family: 'Noto Sans JP', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; color: var(--ink); background: #fff; font-size: 16px; line-height: 1.85; letter-spacing: .03em; -webkit-font-smoothing: antialiased; font-feature-settings: "palt"; line-break: strict; overflow-wrap: anywhere }
-img { display: block; max-width: 100%; height: auto }
-a { color: inherit }
-ul, ol { list-style: none }
-h1, h2, h3, .lines, .lead { font-feature-settings: "palt"; word-break: auto-phrase; text-wrap: balance }
-h1, h2, h3 { line-height: 1.4; letter-spacing: .02em }
-.lines > span { display: block }
-.wrap { width: min(100% - var(--gutter) * 2, var(--wrap)); margin-inline: auto }
-.skip { position: absolute; left: -9999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 14px; z-index: 100 }
-.skip:focus { left: 8px }
-:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px }
-.sp-only { display: none }
-
-/* ボタン */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 52px; padding: 0 26px; font-weight: 700; font-size: 16px; text-decoration: none; border-radius: 4px; transition: background-color .15s }
-.btn.primary { background: var(--blue); color: #fff }
-.btn.primary:hover { background: var(--blue-deep) }
-.btn.ghost { background: #fff; color: var(--blue); border: 2px solid var(--blue) }
-.btn.ghost:hover { background: var(--pale) }
-
-/* ヘッダー */
-.header { position: sticky; top: 0; z-index: 50; background: rgb(255 255 255 / .96); border-bottom: 1px solid var(--line) }
-.header-in { height: var(--header-h); display: flex; align-items: center; gap: 28px }
-.logo { display: flex; align-items: center; gap: 10px; text-decoration: none }
-.logo img:first-child { height: 30px; width: auto }
-.logo img:last-of-type { height: 26px; width: auto }
-.gnav { display: flex; gap: 22px; margin-left: auto; font-size: 14px; font-weight: 500 }
-.gnav a { text-decoration: none; padding: 6px 0 }
-.gnav a:hover { color: var(--blue) }
-.header .btn { min-height: 42px; padding: 0 18px; font-size: 14px }
-.menu-btn { display: none; margin-left: auto; width: 44px; height: 44px; border: 0; background: none; cursor: pointer; position: relative }
-.menu-btn span { position: absolute; left: 11px; right: 11px; height: 2px; background: var(--ink); transition: transform .2s }
-.menu-btn span:nth-child(1) { top: 16px } .menu-btn span:nth-child(2) { top: 26px }
-.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(5px) rotate(45deg) }
-.menu-btn[aria-expanded="true"] span:nth-child(2) { transform: translateY(-5px) rotate(-45deg) }
-.mnav { max-height: calc(100dvh - var(--header-h) - 90px); overflow-y: auto; border-top: 1px solid var(--line); background: #fff; padding: 8px var(--gutter) 20px }
-.mnav a { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 500 }
-.mnav .btn { margin-top: 18px; width: 100% }
-
-/* ヒーロー（資料の表紙と同じ：写真を右に・左をぼかして文字） */
-.hero { position: relative; background: #eef5ff; overflow: hidden; min-height: min(680px, calc(100svh - var(--header-h))); display: grid; align-items: center }
-.hero-photo { position: absolute; top: 0; right: 0; height: 100%; width: 68%; object-fit: cover; object-position: 70% center; max-width: none }
-.hero-fade { position: absolute; inset: 0; background: linear-gradient(90deg, #eef5ff 0%, #eef5ff 34%, rgb(238 245 255 / .88) 44%, rgb(238 245 255 / 0) 62%) }
-.hero-in { position: relative; padding: clamp(48px, 6vw, 80px) 0 }
-.hero .to { color: var(--blue); font-weight: 700; font-size: 16px }
-.hero h1 { font-size: clamp(36px, 4.6vw, 58px); line-height: 1.3; margin-top: 14px }
-.hero .s1 { margin-top: 22px; font-size: 18px; font-weight: 500; line-height: 1.8 }
-.hero .facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; max-width: 520px }
-.hero .facts li { background: #fff; border: 1px solid #cfdcf3; font-size: 14px; font-weight: 700; padding: 5px 12px; border-radius: 3px }
-.hero .price-chip { margin-top: 22px; display: inline-grid; grid-template-columns: auto auto; align-items: baseline; gap: 2px 14px; padding: 14px 20px; background: #fff; border-left: 5px solid var(--blue) }
-.price-chip .k { font-size: 14px; font-weight: 700 }
-.price-chip .v { font-size: 30px; font-weight: 700; line-height: 1.1; letter-spacing: 0 }
-.price-chip .v small { font-size: 15px; margin-left: 2px }
-.price-chip .n { grid-column: 1 / -1; font-size: 14px; color: var(--sub) }
-.hero .acts { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px }
-.hero-tag { position: absolute; right: 190px; bottom: 12px; font-size: 12px; color: #5d6b82; background: rgb(255 255 255 / .7); padding: 1px 8px }
-.logo-cap { font-size: 12px; color: var(--sub); font-weight: 500; margin-left: 8px; padding-left: 12px; border-left: 1px solid var(--line); white-space: nowrap }
-.kv-cap { margin-top: 10px; font-size: 13px; color: var(--muted); text-align: right; padding-right: 2% }
-
-/* ノートパソコンのキービジュアル（画面の位置は laptop 1126×634 の 左159・上50・幅811・高さ445） */
-.kv { position: relative; width: min(100%, 800px); margin-left: auto; aspect-ratio: 1126 / 634; container-type: inline-size }
-.kv-laptop { width: 100%; height: auto; display: block }
-.kv-screen { position: absolute; left: 14.12%; top: 7.89%; width: 72.02%; height: 70.19%; overflow: hidden; background: #f2f2f7 }
-.kv-screen img { width: 100%; height: 100%; object-fit: cover; object-position: top left; display: block }
-.kv-phone { position: absolute; left: 77%; top: 33%; width: 18%; aspect-ratio: 150 / 312; border-radius: 3.1cqw; background: #1d2433; padding: .8cqw; box-shadow: 0 2cqw 4.4cqw rgb(16 32 64 / .25) }
-.kv-phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 2.3cqw; display: block }
-
-/* セクション共通 */
-.sec { padding: var(--sec-y) 0 }
-.sec-hd { max-width: 760px }
-.sec-hd .eyebrow { color: var(--blue); font-weight: 700; font-size: 15px }
-.sec-hd h2 { font-size: clamp(30px, 3.6vw, 44px); margin-top: 6px }
-.sec-hd .lead { margin-top: 14px; font-size: clamp(16px, 1.6vw, 19px); color: var(--sub); line-height: 1.8 }
-.note { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.7 }
-
-/* できること（目次） */
-.toc .cols { display: grid; grid-template-columns: 1.12fr .88fr; gap: clamp(28px, 4vw, 52px); margin-top: 44px }
-.toc .grp { border-top: 4px solid var(--blue); padding-top: 14px }
-.toc .grp.c2 { border-top-color: var(--ink) }
-.toc .gh { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 6px }
-.toc .gh b { font-size: 20px } .toc .gh span { font-size: 14px; color: var(--sub) }
-.toc li a { display: grid; grid-template-columns: 46px 1fr auto; align-items: center; min-height: 54px; border-bottom: 1px solid var(--line); font-size: 17px; font-weight: 700; text-decoration: none }
-.toc li a:hover { color: var(--blue) }
-.toc li em { font-style: normal; color: var(--blue); font-size: 16px }
-.toc .grp.c2 li em { color: var(--ink) }
-.toc .tag { font-size: 12px; color: #fff; background: var(--blue); padding: 2px 8px; border-radius: 3px; line-height: 1.6 }
-.toc .more { margin-top: 16px; font-size: 15px; color: var(--sub) }
-.kunsay { display: flex; align-items: flex-end; justify-content: flex-end; gap: 10px; margin-top: 28px }
-.kunsay img { width: 120px }
-.kunsay p { background: #fff; border: 2px solid var(--blue); border-radius: 16px 16px 4px 16px; padding: 10px 14px; font-size: 14px; font-weight: 700; color: var(--blue); line-height: 1.6; margin-bottom: 52px }
-
-/* Actifyボードの見出し帯 */
-.board-hd { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: clamp(64px, 8vw, 104px) 0 }
-.board-hd .in { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(28px, 4vw, 56px); align-items: center }
-.board-hd ol { display: grid; gap: 18px; margin-top: 30px }
-.board-hd li { display: grid; grid-template-columns: 32px 1fr; gap: 12px }
-.board-hd li i { width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; font-style: normal; font-size: 14px; font-weight: 700; display: grid; place-items: center; margin-top: 2px }
-.board-hd li b { display: block; font-size: 18px; line-height: 1.5 }
-.board-hd li span { color: var(--sub); font-size: 15px }
-
-/* 機能（01〜11） */
-.feat { padding: clamp(64px, 8vw, 104px) 0; border-bottom: 1px solid var(--line) }
-.feat:last-of-type { border-bottom: 0 }
-.feat .in { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); align-items: start }
-.feat.rev .in { grid-template-columns: minmax(0, 1fr) minmax(0, 440px) }
-.feat.rev .copy { order: 2 }
-.feat .hd { display: flex; align-items: baseline; gap: 16px }
-.feat .no { flex: none; white-space: nowrap; font-size: clamp(40px, 4.6vw, 56px); font-weight: 700; color: var(--blue); letter-spacing: -.02em; line-height: 1 }
-.feat h3.ttl { font-size: clamp(23px, 2.4vw, 28px) }
-.feat .sect { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--blue); background: var(--pale); padding: 3px 10px; border-radius: 3px }
-.coach .feat .sect { color: var(--ink); background: var(--tag-ink) }
-.feat .lead { margin-top: 14px; font-size: 18px; color: var(--sub); line-height: 1.75; padding-bottom: 20px; border-bottom: 1px solid var(--line) }
-.pts { display: grid; gap: 20px; margin-top: 24px }
-.pt h4 { font-size: 19px; line-height: 1.45; border-left: 5px solid var(--blue); padding-left: 14px }
-.pt p { word-break: auto-phrase; font-size: 16px; color: var(--sub); margin-top: 4px; padding-left: 19px; line-height: 1.7 }
-.key { color: #127a5a; font-weight: 700 }
-
-/* 画面写真の枠 */
-.frame { background: var(--pale); padding: 16px 18px 18px }
-.frame .cap { font-size: 15px; font-weight: 700; color: var(--blue); margin-bottom: 12px }
-.frame img { width: 100%; background: #fff }
-.frame.center { display: grid; justify-items: center } .frame.center .cap { justify-self: start }
-.scroll-x { overflow-x: auto; -webkit-overflow-scrolling: touch }
-.sched { min-width: 600px }
-.gap-cut { height: 28px; display: grid; place-items: center; font-size: 13px; color: var(--sub); background: repeating-linear-gradient(135deg, #f3f6fb 0 8px, #e9eef6 8px 16px) }
-
-/* 横の3段・縦の流れ（最後だけ青） */
-.flow3 { display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; align-items: center; margin-top: 26px }
-.flow3 > div { background: var(--pale); min-height: 52px; display: grid; place-items: center; font-size: 16px; font-weight: 700; text-align: center; padding: 6px 4px; line-height: 1.4 }
-.flow3 > div.on { background: var(--blue); color: #fff }
-.flow3 > i { font-style: normal; color: var(--blue); text-align: center }
-.route .cap { font-size: 16px; font-weight: 700; color: var(--blue); margin-bottom: 14px }
-.route .r { display: grid; grid-template-columns: minmax(0, 210px) 1fr; gap: 6px 18px; align-items: center; background: var(--pale); min-height: 84px; padding: 16px 26px }
-.route .r b { font-size: 21px; line-height: 1.4 } .route .r span { font-size: 15px; color: var(--sub) }
-.route .r.on { background: var(--blue); color: #fff } .route .r.on span { color: #fff }
-.coach .route .r:not(.on) { background: #fff }
-.route .ar { text-align: center; color: var(--blue); height: 30px; line-height: 30px }
-
-/* オリジナル演習問題 */
-.sheets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; align-items: start }
-.sheet { background: #fff; border: 1px solid #cfd9e8; box-shadow: 0 8px 22px rgb(20 40 80 / .1); padding: 14px 16px; letter-spacing: 0 }
-.sheet:nth-child(1) { transform: rotate(-1.5deg); margin-top: 12px } .sheet:nth-child(2) { transform: rotate(.8deg) } .sheet:nth-child(3) { transform: rotate(-.6deg); margin-top: 16px }
-.sheet .sh { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; margin-bottom: 10px; font-weight: 700 }
-.sheet .sh b { font-size: 14px } .sheet .sh span { font-size: 12px; color: var(--blue); white-space: nowrap }
-.sheet ol { list-style: decimal; padding-left: 18px; display: grid; gap: 6px; color: #333; font-size: 13.5px; line-height: 1.5 }
-.sheet.hot { border-color: var(--blue); box-shadow: 0 10px 26px rgb(23 100 232 / .22) }
-.sheet .blank { display: inline-block; width: 36px; border-bottom: 1px solid #888; margin: 0 3px }
-.steps4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 26px }
-.steps4 > li { background: var(--pale); padding: 14px }
-.steps4 > li.on { background: var(--blue); color: #fff }
-.steps4 em { font-style: normal; font-size: 14px; font-weight: 700; color: var(--blue) }
-.steps4 > li.on em { color: #cfe0ff }
-.steps4 b { display: block; font-size: 16px; margin-top: 2px; line-height: 1.45 }
-.steps4 span { display: block; font-size: 13.5px; color: var(--sub); margin-top: 4px; line-height: 1.6 }
-.steps4 > li.on span { color: #e3ecff }
-
-/* 語の途中で折らない */
-.mini span, .mini b, .steps4 b, .steps4 span, .intro p span { word-break: auto-phrase }
-
-/* 過去問特化（位置は幅700・高さ410の舞台に対する割合） */
-.past .ex { font-size: 15px; font-weight: 700; color: var(--blue); margin-bottom: 10px }
-.past .ex b { color: var(--ink) }
-.stage { position: relative; width: 100%; aspect-ratio: 700 / 410 }
-.stage .pg { position: absolute; background: #fff; box-shadow: 0 10px 26px rgb(20 40 80 / .14); border: 1px solid #d7dfeb; overflow: hidden }
-.stage .pg img { max-width: none }
-.stage .p1 { left: 0; top: 0; width: 67.2%; height: 97.6% }
-.stage .p1 img { width: 119.1%; margin: -12.3% 0 0 -9.8% }
-.stage .p2 { left: 57.2%; top: 36.6%; width: 42.8%; height: 61% }
-.stage .p2 img { width: 120%; margin: -10% 0 0 -10% }
-.stage .badge { position: absolute; background: var(--blue); color: #fff; font-weight: 700; font-size: clamp(11px, 1.6cqw, 14px); padding: 4px 10px; line-height: 1.5 }
-.stage .b2 { left: 57.2%; top: 36.6%; background: var(--ink) }
-.mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 26px }
-.mini div { border-top: 3px solid var(--blue); padding-top: 8px }
-.mini b { font-size: 15px; display: block; line-height: 1.5 } .mini span { font-size: 13.5px; color: var(--sub); line-height: 1.55; display: block; margin-top: 2px }
-
-/* Actifyくん */
-.intro { display: grid; grid-template-columns: 110px 1fr; gap: 16px; align-items: center; background: var(--pale); padding: 14px 18px; margin-top: 24px }
-.intro img { width: 110px }
-.intro b { font-size: 20px; display: block } .intro p { font-size: 14.5px; color: var(--sub); margin-top: 4px; line-height: 1.7 }
-
-/* 担当コーチのサポート */
-.coach { background: var(--pale-2) }
-.coach-hd { padding-top: var(--sec-y) }
-.coach .sec-hd .eyebrow { color: var(--ink) }
-.coach .pt h4 { border-left-color: var(--ink) }
-.photo-img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover }
-.h24 { margin-top: 26px; font-size: 22px; font-weight: 700; color: var(--blue); line-height: 1.4 }
-.h24 span { display: block; font-size: 14px; color: var(--sub); font-weight: 400; margin-top: 4px }
-
-/* チャット（LINE のような見た目） */
-.chatwrap { display: grid; justify-items: center }
-.chat { width: min(100%, 440px); border: 10px solid #1f2633; border-radius: 34px; overflow: hidden; background: #8aa6cf; letter-spacing: 0 }
-.ch-top { background: #253049; color: #fff; display: flex; align-items: baseline; gap: 10px; padding: 12px 18px }
-.ch-top .back { font-size: 22px; line-height: 1 } .ch-top b { font-size: 16px } .ch-top small { font-size: 12px; color: #c4cee0 }
-.ch-body { padding: 10px 12px 16px; display: grid; gap: 8px }
-.day { justify-self: center; font-size: 11px; color: #fff; background: rgb(30 45 75 / .35); padding: 1px 10px; border-radius: 10px }
-.m { display: flex; align-items: flex-end; gap: 6px }
-.m.me { justify-content: flex-end }
-.m .t { font-size: 10px; color: #26344f; line-height: 1.3; text-align: right; flex: none }
-.m.you .t { text-align: left }
-.m .b { max-width: 280px; font-size: 14px; line-height: 1.55; padding: 7px 12px; border-radius: 16px }
-.m.me .b { background: #85e26f; color: #102010; border-top-right-radius: 4px }
-.m.you .b { background: #fff; color: var(--ink); border-top-left-radius: 4px }
-.m.you .b b { color: var(--blue) }
-.m .av { width: 30px; height: 30px; border-radius: 50%; background: #fff; color: var(--blue); font-weight: 700; font-size: 13px; display: grid; place-items: center; align-self: flex-start; flex: none }
-.photo { width: 220px; border: 3px solid #fff; border-radius: 10px; padding: 6px 10px; font-size: 12px; line-height: 20px; background: repeating-linear-gradient(#fffef8 0 19px, #dfe7f3 19px 20px) }
-.photo .hw { color: #2a3f8f; font-style: italic; margin-top: 4px; font-weight: 500 }
-
-/* 講師紹介 */
-.members { background: var(--pale-2); border-top: 1px solid var(--line) }
-.members .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 36px); margin-top: 44px }
-.member img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; background: var(--pale) }
-.member h3 { margin-top: 18px; font-size: 21px }
-.member .role { font-size: 13px; color: var(--blue); font-weight: 700 }
-.member .msg { margin-top: 10px; font-size: 15px; color: var(--sub); line-height: 1.85; text-wrap: wrap }
-
-/* 合格実績と料金 */
-.results { border-bottom: 1px solid var(--line) }
-.result-highlights, .plans { display: grid; gap: 16px; margin-top: 32px }
-.result-highlights { grid-template-columns: repeat(3, 1fr); background: var(--blue); color: white; padding: 26px 0; gap: 0; text-align: center; font-weight: 700 }
-.result-highlights div + div { border-left: 1px solid #ffffff66 }
-.result-highlights dd { font-size: clamp(32px, 5vw, 62px); line-height: 1.3 }
-.result-highlights small { font-size: .4em; margin-left: 4px }
-.schools { border-bottom: 1px solid var(--line) }
-.schools summary { padding: 18px 0; color: var(--blue-deep); font-weight: 700; cursor: pointer }
-.schools dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 32px }
-.schools dl div { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--line) }
-.schools dd, .monthly b { color: var(--blue-deep); font-weight: 700 }
-.schools p, .fee-note, .plan-limit { margin: 20px 0; color: var(--sub); font-size: 15px }
-.plans { grid-template-columns: repeat(4, minmax(0, 1fr)) }
-.plan { padding: 24px 20px; border-top: 4px solid var(--blue); background: var(--pale-2); font-size: 14px }
-.plan h3 { font-size: 22px; margin-bottom: 8px }
-.plan h3 + p { text-wrap: balance; color: var(--sub) }
-.monthly { margin-top: 12px; font-weight: 700 }
-.monthly b { font-size: 32px; line-height: 1.3; margin-right: 4px; letter-spacing: 0 }
-.plan h4 { margin: 20px 0 10px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px }
-.plan li { position: relative; padding-left: 20px; margin: 5px 0 }
-.plan li::before { content: "✓"; position: absolute; left: 0; color: var(--blue-deep) }
-.contract { margin: 42px 0 24px; max-width: 860px }
-.contract h3 { margin-bottom: 16px; font-size: 22px }
-.contract dl div { display: grid; grid-template-columns: 7em 1fr; padding: 14px 0; border-top: 1px solid var(--line) }
-.contract dt { font-weight: 700 }
-.plan-help { margin-bottom: 18px }
-.feat a.sect { text-underline-offset: 3px; padding-block: 8px }
-.hero .price-chip a { color: var(--blue-deep); padding-block: 5px; text-underline-offset: 4px }
-@media (max-width: 1080px) {
-  .plans { grid-template-columns: repeat(2, minmax(0, 1fr)) }
-}
-@media (max-width: 620px) {
-  .plans { grid-template-columns: 1fr }
-  .result-highlights { font-size: 13px; padding: 18px 0 }
-  .contract dl div { grid-template-columns: 1fr; gap: 4px }
-}
-
-.faq { background: var(--pale-2); border-top: 1px solid var(--line) }
-.faq .list { margin-top: 36px; border-top: 1px solid var(--line); max-width: 860px }
-.faq details { border-bottom: 1px solid var(--line); background: #fff }
-.faq summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 34px 1fr 24px; align-items: center; gap: 6px; padding: 20px 20px; font-weight: 700; font-size: 16px; line-height: 1.6 }
-.faq summary::-webkit-details-marker { display: none }
-.faq .q { color: var(--blue); font-size: 18px }
-.faq .pm { position: relative; width: 16px; height: 16px; justify-self: end }
-.faq .pm::before, .faq .pm::after { content: ""; position: absolute; left: 0; right: 0; top: 7px; height: 2px; background: var(--blue); transition: transform .2s }
-.faq .pm::after { transform: rotate(90deg) }
-.faq details[open] .pm::after { transform: rotate(0) }
-.faq .a { padding: 0 20px 22px 60px; color: var(--sub); font-size: 15.5px; line-height: 1.85 }
-
-/* 資料 */
-.guide { background: var(--ink); color: #fff; padding: clamp(64px, 8vw, 96px) 0 }
-.guide .in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center }
-.guide .eyebrow { color: #9cc0ff; font-weight: 700; font-size: 15px }
-.guide h2 { font-size: clamp(28px, 3.4vw, 40px); margin-top: 6px }
-.guide p.lead { color: #c9d3e6; margin-top: 12px }
-.guide .acts { display: grid; gap: 10px; justify-items: center }
-.guide .btn { min-width: 300px; min-height: 58px; font-size: 17px }
-.guide .info { font-size: 13px; color: #b6c2d8 }
-.guide .dl { font-size: 14px; color: #fff }
-
-/* フッター */
-footer { padding: 40px 0 32px; border-top: 1px solid var(--line) }
-.ft-main { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center }
-.ft-nav { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px }
-.ft-nav a { text-decoration: none }
-.ft-bottom { margin-top: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 13px; color: var(--muted) }
-
-/* スマホの下に出る帯 */
-.mbar { display: none }
-
-@media (min-width: 1081px) and (max-width: 1250px) {
-  .header .logo-cap { display: none }
-}
-@media (max-width: 1080px) {
-  .gnav { display: none }
-  .menu-btn { display: block }
-  .header .btn { display: none }
-}
-@media (max-width: 900px) {
-  .hero-in, .board-hd .in, .feat .in, .feat.rev .in, .toc .cols, .guide .in { grid-template-columns: minmax(0, 1fr) }
-  .feat.rev .copy { order: 0 }
-  .kv { margin: 8px auto 0 }
-  .kv-cap { text-align: center; padding: 0 }
-  .logo-cap { display: none }
-  .hero { display: block; min-height: 0 }
-  .hero-photo { position: relative; width: 100%; height: auto; aspect-ratio: 16 / 10; object-position: 72% center }
-  .hero-fade { display: none }
-  .hero-in { padding: 32px 0 48px }
-  .hero-tag { top: 8px; bottom: auto; right: 8px }
-  .guide .acts { justify-items: start }
-  .members .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px }
-}
-@media (max-width: 600px) {
-  :root { --header-h: 60px }
-  body { padding-bottom: 68px }
-  .sp-only { display: inline }
-  .logo img:first-child { height: 26px } .logo img:last-of-type { height: 22px }
-  .hero .acts .btn { flex: 1 1 100% }
-  .route .r { grid-template-columns: minmax(0, 1fr); padding: 16px 20px }
-  .route .r b { font-size: 19px }
-  .sheets { grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 320px; margin-inline: auto }
-  .sheet:nth-child(n) { margin-top: 0 }
-  .steps4 { grid-template-columns: 1fr 1fr }
-  .flow3 > div { font-size: 14px }
-  .mini { grid-template-columns: minmax(0, 1fr) }
-  .members .grid { grid-template-columns: minmax(0, 1fr); gap: 36px }
-  .member img { aspect-ratio: 3 / 2; object-position: center 22% }
-
-  .faq summary { padding: 18px 14px; grid-template-columns: 28px 1fr 20px }
-  .faq .a { padding: 0 14px 20px 48px }
-  .guide .btn { min-width: 0; width: 100% }
-  .guide .acts { justify-items: stretch; text-align: center }
-  .mbar { display: grid; grid-template-columns: 1fr 1.2fr; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; background: #fff; border-top: 1px solid var(--line); padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); gap: 8px; align-items: center }
-  .mbar .p { text-decoration: none; font-size: 12px; line-height: 1.3 }
-  .mbar .p b { font-size: 19px }
-  .mbar .btn { min-height: 46px; font-size: 14px; padding: 0 10px }
-}
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto }
-  * { transition: none !important }
-}
-
-/* ===== 最初に開いたときの動き（ヒーロー） ===== */
-@keyframes rise { from { opacity: 0; transform: translateY(22px) } to { opacity: 1; transform: none } }
-@keyframes pop { 0% { opacity: 0; transform: translateY(10px) scale(.92) } 70% { opacity: 1; transform: translateY(-2px) scale(1.03) } 100% { opacity: 1; transform: none } }
-@keyframes settle { from { opacity: 0; transform: scale(1.1) } to { opacity: 1; transform: scale(1) } }
-@keyframes drift { from { transform: scale(1) } to { transform: scale(1.05) } }
-@keyframes sweep { from { background-size: 0% 100% } to { background-size: 100% 100% } }
-@keyframes fadein { from { opacity: 0 } to { opacity: 1 } }
-.hero .rv { opacity: 0; animation: rise .9s cubic-bezier(.2, .75, .25, 1) var(--d, 0s) forwards }
-.hero .pop { opacity: 0; animation: pop .6s cubic-bezier(.3, 1.3, .5, 1) var(--d, 0s) forwards }
-.hero h1 .rv { display: block }
-.hero .mark { background: linear-gradient(transparent 66%, rgb(23 100 232 / .2) 66%) no-repeat 0 0 / 0% 100%; animation: sweep .8s cubic-bezier(.6, 0, .2, 1) 1.05s forwards; padding: 0 .06em }
-.hero-photo { transform-origin: 72% 40%; animation: settle 1.6s cubic-bezier(.2, .7, .2, 1) both, drift 18s ease-in-out 1.6s infinite alternate }
-.hero-fade { animation: fadein 1s ease-out both }
-.hero-tag { animation: fadein .6s 1.8s both }
-
-/* Actifyボードのノートパソコン：見えたときに下から・スマホは右から */
-.kv.pre { opacity: 0; transform: translateY(40px); transition: opacity .9s ease, transform 1s cubic-bezier(.2, .75, .25, 1) }
-.kv.pre .kv-phone { opacity: 0; transform: translateX(50px) rotate(4deg); transition: opacity .7s ease .45s, transform .9s cubic-bezier(.3, 1.25, .5, 1) .45s }
-.kv.pre.in, .kv.pre.in .kv-phone { opacity: 1; transform: none }
-
-/* ===== 常駐のActifyくん ===== */
-.kun-dock { position: fixed; right: max(20px, env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 45; display: flex; flex-direction: column; align-items: flex-end; pointer-events: none; animation: kunin .8s cubic-bezier(.3, 1.4, .5, 1) 1.9s both }
-.kun-dock > * { pointer-events: auto }
-@keyframes kunin { from { opacity: 0; transform: translateY(140%) } to { opacity: 1; transform: none } }
-.kun-btn { position: relative; width: 148px; height: 148px; border: 0; background: none; cursor: pointer; padding: 0; border-radius: 50% }
-.kun-btn img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .2s; filter: drop-shadow(0 6px 10px rgb(16 32 64 / .18)) }
-.kun-btn img.on { opacity: 1; animation: bob 3.4s ease-in-out infinite }
-.kun-btn:hover img.on { animation-duration: 1.2s }
-.kun-btn.hop { animation: hop .55s cubic-bezier(.3, 1.6, .5, 1) }
-@keyframes bob { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
-@keyframes hop { 0% { transform: none } 40% { transform: translateY(-16px) rotate(-6deg) } 100% { transform: none } }
-.kun-bubble { position: relative; margin: 0 28px 4px 0; max-width: 250px; background: #fff; border: 2px solid var(--blue); border-radius: 16px 16px 4px 16px; padding: 12px 34px 12px 16px; box-shadow: 0 10px 28px rgb(16 32 64 / .14); opacity: 0; transform: translateY(8px) scale(.96); transform-origin: right bottom; transition: opacity .22s ease, transform .25s cubic-bezier(.3, 1.3, .5, 1) }
-.kun-bubble.show { opacity: 1; transform: none }
-.kun-msg { font-size: 15px; font-weight: 700; color: var(--blue); line-height: 1.6; letter-spacing: .02em }
-.kun-x { position: absolute; top: 4px; right: 6px; width: 28px; height: 28px; border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; border-radius: 50% }
-.kun-x:hover { background: var(--pale) }
-.kun-menu { display: grid; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line) }
-.kun-menu a { display: block; text-decoration: none; font-size: 14px; font-weight: 700; color: var(--ink); background: var(--pale); padding: 8px 12px; border-radius: 6px }
-.kun-menu a:hover { background: #dfeaff; color: var(--blue) }
-@media (max-width: 600px) {
-  .kun-dock { right: 4px; bottom: calc(70px + env(safe-area-inset-bottom)) }
-  .kun-btn { width: 108px; height: 108px }
-  .kun-bubble { max-width: 230px; margin-right: 16px }
-  .kun-msg { font-size: 14px }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero .rv, .hero .pop, .hero-photo, .hero-fade, .hero-tag, .kun-dock, .kun-btn img.on, .kun-btn.hop { animation: none !important; opacity: 1; transform: none }
-  .hero .mark { animation: none; background-size: 100% 100% }
-}
-.kun-menu[hidden], .kun-bubble[hidden] { display: none }
-
-</style>
-<link rel="stylesheet" href="actify-improvements.css?v=20261115-line2">
-</head>
-<body>
-<a class="skip" href="#main">本文へスキップ</a>
-
-<header class="header">
-  <div class="wrap header-in">
-    <a class="logo" href="#top" aria-label="Actify トップへ"><img src="assets/site-01.png" alt="" width="196" height="151"><img src="assets/site-05.png" alt="Actify" width="234" height="75"><span class="logo-cap">大学受験の学習コーチング塾</span></a>
-    <nav class="gnav" aria-label="メインメニュー">
-      <a href="#can">できること</a><a href="#week">1週間の流れ</a><a href="#coach">コーチの支援</a><a href="#results">合格実績</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
-    </nav>
-    <a class="btn primary line-cta" href="https://lin.ee/VX5DIdY" target="_blank" rel="noopener"><span>LINEで相談・お問い合わせ</span></a>
-    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="メニューを開く"><span></span><span></span></button>
-  </div>
-  <nav id="mnav" class="mnav" aria-label="スマホ用メニュー" hidden>
-    <a href="#can">できること</a><a href="#week">1週間の流れ</a><a href="#coach">担当コーチのサポート</a><a href="#results">合格実績</a><a href="#price">料金</a><a href="#faq">よくある質問</a>
-    <a class="btn primary line-cta" href="https://lin.ee/VX5DIdY" target="_blank" rel="noopener"><span>LINEで相談・お問い合わせ</span></a>
-  </nav>
-</header>
-
-<main id="main">
-
-<!-- ヒーロー：塾であることを先に伝える（写真＋塾の一文） -->
-<section data-kun="top" class="hero" id="top" aria-labelledby="hero-title">
-  <img class="hero-photo" src="assets/site-06.webp" alt="" width="1672" height="941" fetchpriority="high">
-  <div class="hero-fade" aria-hidden="true"></div>
-  <div class="wrap hero-in">
-    <p class="to rv" style="--d:.25s">オンラインで大学受験を支援</p>
-    <h1 id="hero-title" class="lines"><span class="rv" style="--d:.4s">大学受験の</span><span class="rv" style="--d:.55s"><span class="mark">学習コーチング塾</span></span></h1>
-    <p class="s1 lines"><span class="rv" style="--d:.8s">毎日の自習とオンライン授業を</span><span class="rv" style="--d:.9s">一人ひとりの目標に合わせて</span><span class="rv" style="--d:1s">担当コーチが支えます</span></p>
-    <ul class="facts">
-      <li class="pop" style="--d:1.15s">コーチング＋授業</li><li class="pop" style="--d:1.25s">選べる4プラン</li><li class="pop" style="--d:1.35s">毎日の小テストと記録</li>
-    </ul>
-    <p class="price-chip rv" style="--d:1.45s"><span class="k">月額</span><span class="v">33,000<small>円〜（税込）</small></span><span class="n">入会金は各プランの月額1か月分です</span><a class="n" href="#price">4つのプランを比較する →</a></p>
-    <div class="acts rv" style="--d:1.6s">
-      <a class="btn primary line-cta" href="https://lin.ee/VX5DIdY" target="_blank" rel="noopener"><span>LINEで相談・お問い合わせ</span></a>
-      <a class="btn ghost" href="#can">塾でできることを見る</a>
-    </div>
-  </div>
-  <p class="hero-tag">学習のイメージ</p>
-</section>
-
-
-<section class="sec fit" id="fit" aria-labelledby="fit-title">
- <div class="wrap"><div class="sec-hd"><p class="eyebrow">こんな悩みを持つ受験生へ</p><h2 id="fit-title">勉強したい気持ちを<br>毎日の行動につなげる</h2><p class="lead">授業で理解したことを、自分で解ける力へ。Actifyは授業と授業の間に、一人で勉強する時間も支えます。</p></div>
- <ul class="fit-grid"><li>何から始めればいいか<br><strong>優先順位が決まらない</strong></li><li>計画を立てても<br><strong>一人では続けられない</strong></li><li>問題を解いても<br><strong>苦手がそのままになっている</strong></li></ul>
- <p class="fit-note">自習でつまずいたところは、オンライン授業で講師と一緒に解き直します。授業の回数や、計画作成・質問・添削などの支援はプランによって異なります。</p>
- </div>
-</section>
-<section class="sec support" id="can" data-kun="can" aria-labelledby="can-title">
- <div class="wrap"><div class="sec-hd"><p class="eyebrow">Actifyの3つの支援</p><h2 id="can-title">迷わず始めて<br>一歩ずつ積み重ねる</h2><p class="lead">学習管理アプリ「Actifyボード」と担当コーチが、毎日の勉強をひとつながりで支えます。<a href="#price">プランごとの支援内容を見る</a></p></div>
- <div class="support-grid">
- <article><span class="support-no">01</span><h3>今日やることに<br>迷わない</h3><p>志望校と現在の学力から、教材・範囲・期限を整理。学校や部活の予定も踏まえて、今日取り組む課題まで具体化します。</p><a href="#f01">学習計画のつくり方を見る <span aria-hidden="true">→</span></a></article>
- <article><span class="support-no">02</span><h3>分からないを<br>残さない</h3><p>小テストと学習記録で、理解できたことと苦手を確認。質問・添削・復習を組み合わせ、次の学習につなげます。</p><a href="#f04">理解を確かめる仕組みを見る <span aria-hidden="true">→</span></a></article>
- <article><span class="support-no">03</span><h3>一人で<br>抱え込まない</h3><p>オンラインで担当コーチと学習を振り返ります。解き方が分からなかった問題を授業で確認し、次に取り組むことを決めます。</p><a href="#coach">コーチの支援を見る <span aria-hidden="true">→</span></a></article>
- </div></div>
-</section>
-<section class="sec week" id="week" aria-labelledby="week-title">
- <div class="wrap"><div class="sec-hd"><p class="eyebrow">合格実現プランで過ごす1週間</p><h2 id="week-title">計画して終わりではなく<br>続けながら整えていく</h2><p class="lead">毎日の学習記録をもとに、週1回のコーチングと授業で苦手な箇所を確認します。</p></div>
- <ol class="week-list">
- <li><span class="week-label">週のはじめ</span><div><h3>今週の勉強を確認する</h3><p>担当コーチと決めた計画をActifyボードで確認。学校や部活と両立できるよう、取り組む教材と範囲を把握します。</p></div></li>
- <li><span class="week-label">毎日の学習</span><div><h3>課題に取り組んで記録する</h3><p>今日の課題を開いて学習を開始。小テストの点数やつまずきを記録し、分からない問題はチャットで質問します。</p></div></li>
- <li><span class="week-label">週1回の授業</span><div><h3>できたことと難しかったことを振り返る</h3><p>学習時間・点数・進捗を担当コーチと確認し、苦手な問題は授業で解き直します。計画どおりに進まなかった理由も整理して、次に優先することを決めます。</p></div></li>
- <li><span class="week-label">次の1週間へ</span><div><h3>今の自分に合う計画へ調整する</h3><p>やり残した課題や必要な復習を組み直し、翌週の行動へ。記録と対話を重ねながら学習を続けます。</p></div></li>
- </ol><p class="note">学習の進め方の一例です。授業の曜日や課題の配置は、個別の計画に応じて異なります。</p>
- <div class="week-cta"><p>今の勉強の悩みから相談できます</p><a class="btn primary line-cta" href="https://lin.ee/VX5DIdY" target="_blank" rel="noopener"><span>LINEで相談・お問い合わせ</span></a></div>
- </div>
-</section>
-<!-- Actifyボード -->
-<section id="board" aria-labelledby="board-title">
-  <div class="board-hd" data-kun="board">
-    <div class="wrap in">
-      <div>
-        <div class="sec-hd">
-          <p class="eyebrow">塾生が毎日使う学習管理アプリ</p>
-          <h2 id="board-title">Actifyボード</h2>
-          <p class="lead lines"><span>やること・勉強時間・点数・進みが</span><span>ひとつの画面にまとまります</span></p>
-        </div>
-        <ol>
-          <li><i>1</i><div><b>生徒は開けばすぐ始められる</b><span>次の課題・タイマー・問題と解答</span></div></li>
-          <li><i>2</i><div><b>担当コーチが毎日の記録を確認</b><span>つまずいた箇所を授業で確認</span></div></li>
-          <li><i>3</i><div><b>パソコンでもスマホでも</b><span>自宅でも移動中でも同じ画面</span></div></li>
-        </ol>
-      </div>
-      <div>
-        <div class="kv">
-          <img class="kv-laptop" src="assets/site-08.webp" alt="" width="1126" height="634" loading="lazy">
-          <div class="kv-screen"><img src="assets/site-09.webp" alt="Actifyボードのホーム画面" width="1650" height="906" loading="lazy"></div>
-          <div class="kv-phone"><img src="assets/site-10.webp" alt="スマホで開いたActifyボードのホーム画面" width="540" height="1169" loading="lazy"></div>
-        </div>
-        <p class="kv-cap">開発中の画面イメージ｜データはサンプル</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- 01 -->
-  <article class="feat" id="f01" data-kun="f1" aria-labelledby="f01-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">01</span><h3 class="ttl" id="f01-t">個別の学習計画</h3></div>
-        <a class="sect" href="#price">対象　フル・合格実現・ライト</a>
-        <p class="lead">担当コーチが入試までの学習ルートを作ってActifyボードに入れます</p>
-        <div class="pts">
-          <div class="pt"><h4>現在の学力を確認</h4><p>模試と得意・不得意を分析</p></div>
-          <div class="pt"><h4>教材と期限を決定</h4><p>志望校に必要な学習を整理</p></div>
-          <div class="pt"><h4>毎日の課題へ具体化</h4><p>取り組む範囲と順番を決定</p></div>
-        </div>
-      </div>
-      <div class="route">
-        <p class="cap">担当コーチが設計する学習ルート</p>
-        <div class="r"><b>志望校と現在地</b><span>目標と学力の差を確認</span></div>
-        <div class="ar" aria-hidden="true">↓</div>
-        <div class="r"><b>教材と学習期限</b><span>入試までの道のりを整理</span></div>
-        <div class="ar" aria-hidden="true">↓</div>
-        <div class="r on"><b>今日の課題</b><span>教材・範囲・時間を明確に</span></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 02 -->
-  <article class="feat rev" id="f02" data-kun="f1" aria-labelledby="f02-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">02</span><h3 class="ttl" id="f02-t">毎日のスケジュール管理</h3></div>
-        <a class="sect" href="#price">対象　フル・合格実現・ライト</a>
-        <p class="lead">学校や部活に合わせて勉強の予定を組みます</p>
-        <div class="pts">
-          <div class="pt"><h4>生徒が時間を登録</h4><p class="lines"><span>勉強できる時間をカレンダーに</span><span><span class="key">緑の帯</span>＝勉強できる時間</span></p></div>
-          <div class="pt"><h4>講師が課題を配置</h4><p>教材と小テストを時間割へ</p></div>
-          <div class="pt"><h4>予定が崩れたら再調整</h4><p>やり残しと復習を組み直す</p></div>
-        </div>
-      </div>
-      <div>
-        <div class="frame">
-          <p class="cap">生徒の予定画面（一週間）</p>
-          <div class="scroll-x" tabindex="0" aria-label="予定画面 横にスクロールできます">
-            <div class="sched">
-              <img src="assets/site-11.webp" alt="" width="1800" height="153" loading="lazy">
-              <img src="assets/site-12.webp" alt="朝の予定" width="1800" height="206" loading="lazy">
-              <div class="gap-cut">日中は学校</div>
-              <img src="assets/site-13.webp" alt="夜の予定" width="1800" height="512" loading="lazy">
-            </div>
-          </div>
-        </div>
-        <p class="note">開発中の画面の一部｜データはサンプル</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- 03 -->
-  <article class="feat" id="f03" data-kun="f1" aria-labelledby="f03-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">03</span><h3 class="ttl" id="f03-t">ダッシュボードとタイマー</h3></div>
-        <p class="lead">今日の課題を確認してそのまま学習を始めます</p>
-        <div class="pts">
-          <div class="pt"><h4>次の課題がすぐ分かる</h4><p>教材・範囲・開始時刻を表示</p></div>
-          <div class="pt"><h4>タイマーで時間を計測</h4><p>一時停止と再開にも対応</p></div>
-          <div class="pt"><h4>問題と解答をすぐ開く</h4><p>探す手間を減らして学習へ</p></div>
-        </div>
-        <div class="flow3"><div>課題を確認</div><i aria-hidden="true">→</i><div>始める</div><i aria-hidden="true">→</i><div class="on">完了</div></div>
-      </div>
-      <div>
-        <div class="frame center"><p class="cap">生徒の学習画面</p><img src="assets/site-14.webp" style="max-width:600px" alt="タイマーで学習時間を計っている画面" width="1400" height="835" loading="lazy"></div>
-        <p class="note">開発中の画面イメージ｜データはサンプル</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- 04 -->
-  <article class="feat rev" id="f04" data-kun="f1" aria-labelledby="f04-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">04</span><h3 class="ttl" id="f04-t">毎日の小テストと記録</h3></div>
-        <p class="lead">学んだ内容を小テストで確かめます</p>
-        <div class="pts">
-          <div class="pt"><h4>学習範囲に合う小テスト</h4><p>問題と解答を画面から開く</p></div>
-          <div class="pt"><h4>自己採点して点数を入力</h4><p>得点だけで簡単に記録</p></div>
-          <div class="pt"><h4>ひとことを講師へ共有</h4><p>難しさやつまずきを任意で記録</p></div>
-        </div>
-      </div>
-      <div>
-        <div class="frame center"><p class="cap">生徒の完了記録画面</p><img src="assets/site-15.webp" style="max-width:420px;background:none" alt="小テストの点数とひとことを入力する画面" width="1000" height="852" loading="lazy"></div>
-        <p class="note">開発中の画面イメージ｜データはサンプル</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- 05 -->
-  <article class="feat" id="f05" data-kun="f1" aria-labelledby="f05-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">05</span><h3 class="ttl" id="f05-t">進捗確認と復習管理</h3></div>
-        <p class="lead">講師が学習結果を確認して次の計画に生かします</p>
-        <div class="pts">
-          <div class="pt"><h4>参考書の進みを確認</h4><p>目標との差を画面で把握</p></div>
-          <div class="pt"><h4>復習の時期を管理</h4><p>点数に合わせて再テストを準備</p></div>
-          <div class="pt"><h4>講師が計画を見直す</h4><p>点数ややり残しをもとに調整</p></div>
-        </div>
-        <div class="flow3"><div>学習結果</div><i aria-hidden="true">→</i><div>復習</div><i aria-hidden="true">→</i><div class="on">予定を更新</div></div>
-      </div>
-      <div>
-        <div class="frame"><p class="cap">生徒の参考書進捗画面</p><img src="assets/site-16.webp" alt="参考書の進みと完了の予測を表示した画面" width="1400" height="532" loading="lazy"></div>
-        <p class="note">開発中の画面イメージ｜完了予測は進み方の目安</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- 06 -->
-  <article class="feat rev" id="f06" data-kun="f6" aria-labelledby="f06-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">06</span><h3 class="ttl" id="f06-t">オリジナル演習問題</h3></div>
-        <p class="lead">教材の範囲と苦手に合わせてActifyがオリジナルの問題を作ります</p>
-        <div class="pts">
-          <div class="pt"><h4>範囲と苦手に合わせて作成</h4><p>参考書の範囲と点数が低い所から出題</p></div>
-          <div class="pt"><h4>同じ範囲でも毎回ちがう問題</h4><p>答えを覚えずに何回分でも演習できる</p></div>
-          <div class="pt"><h4>解答・解説と学習マニュアル</h4><p>解き方と復習の進め方まで確認できる</p></div>
-        </div>
-      </div>
-      <div>
-        <div class="sheets" lang="en">
-          <div class="sheet">
-            <div class="sh"><b>英文法 Unit 5</b><span lang="ja">第1回</span></div>
-            <ol><li>If I <span class="blank"></span> more time, I would go.</li><li>She has lived here <span class="blank"></span> 2019.</li><li>I look forward to <span class="blank"></span> you.</li></ol>
-          </div>
-          <div class="sheet">
-            <div class="sh"><b>英文法 Unit 5</b><span lang="ja">第2回</span></div>
-            <ol><li>Had I known, I <span class="blank"></span> told you.</li><li>It's been a year <span class="blank"></span> we met.</li><li>He is used to <span class="blank"></span> early.</li></ol>
-          </div>
-          <div class="sheet hot">
-            <div class="sh"><b>英文法 Unit 5</b><span lang="ja">第3回・苦手から</span></div>
-            <ol><li>I wish I <span class="blank"></span> harder.</li><li>Without you, I <span class="blank"></span> failed.</li><li>If it <span class="blank"></span> , we'll stay in.</li></ol>
-          </div>
-        </div>
-        <ol class="steps4">
-          <li><em>1</em><b>範囲と苦手を確認</b><span>参考書の進みと小テストの点数</span></li>
-          <li><em>2</em><b>オリジナル問題を作成</b><span>同じ範囲でも毎回ちがう問題</span></li>
-          <li><em>3</em><b>解いて記録</b><span>点数とひとことをActifyボードへ</span></li>
-          <li class="on"><em>4</em><b>弱点を次の問題へ</b><span>できなかった所を次回に多めに</span></li>
-        </ol>
-        <p class="note">問題は説明用のサンプル</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- 07 -->
-  <article class="feat past" id="f07" data-kun="f6" aria-labelledby="f07-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">07</span><h3 class="ttl" id="f07-t">過去問・予想問題の演習と添削</h3></div>
-        <a class="sect" href="#price">対象　フル・合格実現・直前期徹底演習</a>
-        <p class="lead">志望校の過去問を大問ごとに分析し、同じ形式の予想問題を作ります。答案の添削を受け、苦手な形式を繰り返し練習できます。</p>
-        <div class="pts">
-          <div class="pt"><h4>大問ごとに形式を分析</h4><p>出題形式・語彙や文章のレベル・解答時間</p></div>
-          <div class="pt"><h4>同じ形式の新しい問題</h4><p>過去問を解き終えても本番形式で練習できる</p></div>
-          <div class="pt"><h4>本番の時間で解いて復習</h4><p class="lines"><span>目標時間つき</span><span>解答・解説で決め手まで確認</span></p></div>
-        </div>
-        <div class="mini">
-          <div><b>苦手な大問だけ</b><span>狙った形式を集中練習</span></div>
-          <div><b>何回分でも</b><span>第1回・第2回…と続く</span></div>
-          <div><b>解説つき</b><span>品詞と本文の手がかり</span></div>
-        </div>
-      </div>
-      <div>
-        <p class="ex">例：<b>慶應義塾大学 法学部・英語</b>　下線部の語に合う定義を選ぶ大問</p>
-        <div class="stage" style="container-type:inline-size">
-          <div class="pg p1"><img src="assets/site-17.webp" alt="語彙の定義を選ぶ大問 第10回の問題" width="1323" height="1871" loading="lazy"></div>
-          <span class="badge">第10回 問題（目標6分）</span>
-          <div class="pg p2"><img src="assets/site-18.webp" alt="解答と解説のページ" width="1323" height="1871" loading="lazy"></div>
-          <span class="badge b2">解答・解説</span>
-        </div>
-        <p class="note">問題文はActifyのオリジナル（過去問の転載ではありません）</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- 08 -->
-  <article class="feat rev" id="f08" data-kun="f8" aria-labelledby="f08-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">08</span><h3 class="ttl" id="f08-t">Actifyくん（受験AI）への相談</h3></div>
-        <div class="intro">
-          <img src="assets/site-19.webp" alt="Actifyくん" width="400" height="400" loading="lazy">
-          <div><b>Actifyくん</b><p class="lines"><span>Actifyボードにいる受験AIのキャラクター</span><span>生徒の予定・参考書の進み・点数を見て</span><span>勉強の相談にいつでも答えます</span></p></div>
-        </div>
-        <div class="pts">
-          <div class="pt"><h4>迷ったらすぐ聞ける</h4><p>「今日なにからやる？」「この問題の解き方は？」</p></div>
-          <div class="pt"><h4>本人の学習状況をもとに回答</h4><p>予定・進み・点数を見て具体的に答える</p></div>
-          <div class="pt"><h4>計画の変更は担当コーチが</h4><p>AIは予定を変えず判断は人が行います</p></div>
-        </div>
-      </div>
-      <div>
-        <div class="frame"><p class="cap">Actifyくんとの相談画面</p><img src="assets/site-20.webp" alt="Actifyくんが参考書の進みを答えている相談画面" width="1500" height="1067" loading="lazy"></div>
-        <p class="note">画面の返答はサンプル｜使いすぎを防ぐため1日に使える回数に上限があります</p>
-      </div>
-    </div>
-  </article>
-</section>
-
-<!-- 担当コーチのサポート -->
-<section class="coach" id="coach" aria-labelledby="coach-title">
-  <div class="wrap coach-hd" data-kun="coach">
-    <div class="sec-hd">
-      <p class="eyebrow">人がそばで伴走</p>
-      <h2 id="coach-title">担当コーチのサポート</h2>
-      <p class="lead lines"><span>Actifyボードの記録を見ながら</span><span>担当コーチと苦手なところを授業で確認します</span></p>
-    </div>
-  </div>
-
-  <!-- 09 -->
-  <article class="feat" id="f09" data-kun="coach" aria-labelledby="f09-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">09</span><h3 class="ttl" id="f09-t">コーチング＋授業</h3></div>
-        <a class="sect" href="#price">対象　全プラン</a>
-        <p class="lead">教科ごとに学習を振り返り、つまずいた問題は講師が授業で解説します。回数は週2回から月1回まで、プランによって異なります。</p>
-        <div class="pts">
-          <div class="pt"><h4>学習結果を振り返る</h4><p>時間・点数・つまずきを確認</p></div>
-          <div class="pt"><h4>次に取り組む内容を決める</h4><p>優先する範囲と復習を調整</p></div>
-          <div class="pt"><h4>授業はZoomで</h4><p class="lines"><span>自宅から参加</span><span>予約はActifyボードから</span></p></div>
-        </div>
-      </div>
-      <div>
-        <img class="photo-img" src="assets/site-21.webp" alt="自宅からオンラインで授業を受ける生徒のイメージ" width="1448" height="1086" loading="lazy">
-        <p class="note">オンライン授業のイメージ｜予約は原則として前日まで</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- 10 -->
-  <article class="feat rev" id="f10" data-kun="coach" aria-labelledby="f10-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">10</span><h3 class="ttl" id="f10-t">LINEでの質問対応</h3></div>
-        <a class="sect" href="#price">対象　フル・合格実現・ライト</a>
-        <p class="lead">問題の疑問や学習の悩みを講師にチャットで相談できます</p>
-        <div class="pts">
-          <div class="pt"><h4>LINEで質問を受付</h4><p>解けない問題は写真を送るだけ</p></div>
-          <div class="pt"><h4>解き方を丁寧に解説</h4><p>どこで間違えたかまで返信</p></div>
-          <div class="pt"><h4>計画や気持ちの相談も</h4><p>一人で抱えず担当コーチへ</p></div>
-        </div>
-        <p class="h24">24時間受付<span>2:00〜6:00は翌朝の返信になる場合があります</span></p>
-      </div>
-      <div class="chatwrap">
-        <div class="chat" role="img" aria-label="担当コーチとのLINEのやり取りの例">
-          <div class="ch-top"><span class="back" aria-hidden="true">‹</span><b>佐々木 先生</b><small>担当コーチ</small></div>
-          <div class="ch-body">
-            <p class="day">今日</p>
-            <div class="m me"><span class="t">既読<br>21:12</span><div class="photo"><b>問3（2）</b><p>y = x² − 4x + a（0 ≦ x ≦ 3）の<br>最小値を a で表せ</p><p class="hw">y = (x − 2)² + a − 4<br>最小値 a − 4 ？</p></div></div>
-            <div class="m me"><span class="t">既読<br>21:12</span><p class="b">問3の(2) これで合ってますか？</p></div>
-            <div class="m you"><span class="av">佐</span><p class="b">平方完成はバッチリ！<br>あとは <b>x = 2 が 0〜3 の範囲に入っている</b>ことを一言書けば満点の答案になるよ</p><span class="t">21:20</span></div>
-            <div class="m me"><span class="t">既読<br>21:24</span><p class="b">なるほど！書き直します</p></div>
-          </div>
-        </div>
-        <p class="note">チャットの画面イメージ｜やり取りはサンプル</p>
-      </div>
-    </div>
-  </article>
-
-  <!-- 11 -->
-  <article class="feat" id="writing" data-kun="coach" aria-labelledby="writing-title">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">11</span><h3 class="ttl" id="writing-title">英作文・小論文の添削</h3></div>
-        <a class="sect" href="#price">対象　フル・合格実現・直前期徹底演習</a>
-        <p class="lead">志望校の採点基準に照らして、AIと講師が答案を確認します。文法や表現に加え、主張を支える理由や具体例まで見直します。</p>
-        <div class="pts">
-          <div class="pt"><h4>書き直した答案も確認</h4><p>指摘をもとに書き直して再提出。伝えたいことが読み手に届く文章になったか、講師がもう一度確認します。</p></div>
-        </div>
-      </div>
-      <div class="route">
-        <p class="cap">自由英作文の添削例</p>
-        <div class="r"><b>最初の答案</b><span lang="en">Part-time jobs are good for students.</span></div>
-        <div class="ar" aria-hidden="true">↓</div>
-        <div class="r"><b>講師のコメント</b><span>働くことで何を学べるのか、具体例を一つ挙げてみましょう。</span></div>
-        <div class="ar" aria-hidden="true">↓</div>
-        <div class="r on"><b>書き直した答案</b><span lang="en">A part-time job can teach students how to manage money. For example, they learn to budget their wages for books and travel.</span></div>
-      </div>
-    </div>
-  </article>
-
-  <!-- 12 -->
-  <article class="feat" id="f11" data-kun="coach" aria-labelledby="f11-t">
-    <div class="wrap in">
-      <div class="copy">
-        <div class="hd"><span class="no">12</span><h3 class="ttl" id="f11-t">進路相談と目標づくり</h3></div>
-        <a class="sect" href="#price">対象　フル・合格実現</a>
-        <p class="lead">将来の目標と受験勉強のつながりを一緒に考えます</p>
-        <div class="pts">
-          <div class="pt"><h4>将来の希望を整理</h4><p>学びたいことや関心を言葉に</p></div>
-          <div class="pt"><h4>志望校を選ぶ理由を確認</h4><p>大学で何を学ぶかを考える</p></div>
-          <div class="pt"><h4>日々の勉強につなげる</h4><p>目標に向けた行動を具体化</p></div>
-        </div>
-      </div>
-      <div class="route">
-        <p class="cap">担当コーチと考える3つのこと</p>
-        <div class="r"><b>将来の希望</b><span>どんなことに関わりたいか</span></div>
-        <div class="ar" aria-hidden="true">↓</div>
-        <div class="r"><b>志望校の理由</b><span>大学で何を学びたいか</span></div>
-        <div class="ar" aria-hidden="true">↓</div>
-        <div class="r on"><b>毎日の行動</b><span>今週は何に取り組むか</span></div>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section data-kun="results" class="sec results" id="results" aria-labelledby="results-title">
-  <div class="wrap">
-    <div class="sec-hd">
-      <h2 id="results-title">2026年度入試 合格実績</h2>
-      <p class="lead">「毎日模試」のみを受講した生徒を含む、2026年3月10日時点の速報です。私立大学の人数は集計途中のものです。</p>
-    </div>
-    <dl class="result-highlights">
-      <div><dt>東京大学</dt><dd>2<small>名</small></dd></div>
-      <div><dt>早慶上智</dt><dd>33<small>名</small></dd></div>
-      <div><dt>GMARCH</dt><dd>54<small>名</small></dd></div>
-    </dl>
-    <details class="schools">
-      <summary>大学別の合格実績を見る</summary>
-      <dl><div><dt>東京大学</dt><dd>2名</dd></div>
-<div><dt>慶應義塾大学</dt><dd>18名</dd></div>
-<div><dt>早稲田大学</dt><dd>12名</dd></div>
-<div><dt>上智大学</dt><dd>3名</dd></div>
-<div><dt>学習院大学</dt><dd>2名</dd></div>
-<div><dt>明治大学</dt><dd>12名</dd></div>
-<div><dt>青山学院大学</dt><dd>13名</dd></div>
-<div><dt>立教大学</dt><dd>6名</dd></div>
-<div><dt>中央大学</dt><dd>9名</dd></div>
-<div><dt>法政大学</dt><dd>12名</dd></div>
-<div><dt>同志社大学</dt><dd>4名</dd></div></dl>
-      <p>このほか、大阪大学、東京外国語大学、広島大学、熊本大学、新潟大学、三重大学、東京理科大学、大阪医科薬科大学にも合格者がいます。</p>
-    </details>
-  </div>
-</section>
-
-<section data-kun="price" class="sec price" id="price" aria-labelledby="price-title">
-  <div class="wrap">
-    <div class="sec-hd">
-      <h2 id="price-title">4つのプランと料金</h2>
-      <p class="lead">全プランでActifyボードの学習管理と、オンラインでのコーチング＋授業を利用できます。授業の回数と、必要なサポートに合わせてお選びください。</p>
-    </div>
-    <p class="fee-note">表示はすべて税込です。入会金（システム利用料）は初回のみ、選んだプランの月額1か月分です。</p>
-    <div class="plans">
-      <article class="plan">
-        <h3>フル</h3>
-        <p>授業を多く受けたい方へ</p>
-        <p class="monthly"><b>97,000</b>円／月</p>
-        <p>入会金 97,000円</p>
-        <h4>コーチング＋授業　週2回</h4>
-        <ul><li>講師による学習計画の作成</li><li>LINEでの質問対応</li><li>進路相談と目標づくり</li><li>過去問・予想問題の演習と添削</li><li>英作文・小論文の添削</li></ul>
-      </article>
-      <article class="plan">
-        <h3>合格実現</h3>
-        <p>計画から添削まで任せたい方へ</p>
-        <p class="monthly"><b>66,000</b>円／月</p>
-        <p>入会金 66,000円</p>
-        <h4>コーチング＋授業　週1回</h4>
-        <ul><li>講師による学習計画の作成</li><li>LINEでの質問対応</li><li>進路相談と目標づくり</li><li>過去問・予想問題の演習と添削</li><li>英作文・小論文の添削</li></ul>
-      </article>
-      <article class="plan">
-        <h3>ライト</h3>
-        <p>日々の学習管理を重視する方へ</p>
-        <p class="monthly"><b>45,000</b>円／月</p>
-        <p>入会金 45,000円</p>
-        <h4>コーチング＋授業　月2回</h4>
-        <ul><li>講師による学習計画の作成</li><li>LINEでの質問対応</li></ul>
-      </article>
-      <article class="plan">
-        <h3>直前期徹底演習</h3>
-        <p>直前の演習に集中したい方へ</p>
-        <p class="monthly"><b>33,000</b>円／月</p>
-        <p>入会金 33,000円</p>
-        <h4>コーチング＋授業　月1回</h4>
-        <ul><li>過去問・予想問題の演習と添削</li><li>英作文・小論文の添削</li></ul>
-      </article>
-    </div>
-    <p class="plan-limit">直前期徹底演習では、講師による計画の作成・入力がないため、Actifyボードの計画機能は利用できません。学習記録や進捗の確認にはお使いいただけます。</p>
-    <div class="contract">
-      <h3>お支払いとご契約</h3>
-      <dl>
-        <div><dt>お支払い</dt><dd>銀行振込です。教材費はかかりません。</dd></div>
-        <div><dt>契約期間</dt><dd>最低契約期間はありません。1か月ごとに自動更新されます。</dd></div>
-        <div><dt>解約</dt><dd>解約を希望する月の末日までにご連絡ください。</dd></div>
-      </dl>
-    </div>
-    <p class="plan-help">無料相談で今の学習状況を伺い、合うプランをご提案します。ご契約はオンラインで完結します。</p>
-    <a class="btn primary line-cta" href="https://lin.ee/VX5DIdY" target="_blank" rel="noopener"><span>LINEで無料相談・お問い合わせ</span></a>
-  </div>
-</section>
-
-<!-- よくある質問 -->
-<section data-kun="faq" class="sec faq" id="faq" aria-labelledby="faq-title">
-  <div class="wrap">
-    <div class="sec-hd"><h2 id="faq-title">よくある質問</h2></div>
-    <div class="list">
-      <details>
-        <summary><span class="q">Q</span>授業とコーチングでは何をしますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">Actifyボードの学習時間や小テストの点数を見ながら、教科ごとに振り返ります。分からなかった問題は講師が授業で解説し、次に取り組む範囲や復習の優先順位を一緒に決めます。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>学習計画は作ってもらえますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">フル・合格実現・ライトでは、担当コーチが計画を作成します。予定が崩れたときも、やり残した課題や復習を組み直します。直前期徹底演習は演習と添削が中心で、計画作成は含まれません。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>LINEでいつでも質問できますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">フル・合格実現・ライトでは、学習中の質問をLINEで24時間受け付けます。午前2時〜6時のご質問には翌朝の返信となる場合があります。入会前の無料相談はどのプランをご検討の方も利用できます。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>授業はどこで、何回受けられますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">Zoomでご自宅から参加できます。予約は原則として前日までにActifyボードからお願いします。フルは週2回、合格実現は週1回、ライトは月2回、直前期徹底演習は月1回です。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>英作文や小論文も見てもらえますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">フル・合格実現・直前期徹底演習が対象です。志望校の採点基準に合わせてAIと講師が確認し、書き直した答案も添削します。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>Actifyくんが学習計画を変えることはありますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">Actifyくんは予定や学習記録をもとに相談に答えます。計画の変更は担当コーチが判断します。AIへの相談には1日あたりの利用回数に上限があります。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>スマホでも使えますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">Actifyボードはスマホとパソコンのどちらでも利用できます。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>類似問題はどのように作りますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">志望校の過去問を大問ごとに分析し、形式や難易度に合わせて新しい問題を作ります。過去問・予想問題の演習と添削はフル・合格実現・直前期徹底演習が対象です。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>月額以外に費用はかかりますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">初回のみ、月額1か月分の入会金（システム利用料）がかかります。例えば合格実現は月額66,000円、入会金66,000円です。いずれも税込で、教材費はかかりません。</p>
-      </details>
-      <details>
-        <summary><span class="q">Q</span>最低契約期間はありますか？<span class="pm" aria-hidden="true"></span></summary>
-        <p class="a">最低契約期間はありません。契約は1か月ごとの自動更新です。解約をご希望の場合は、その月の末日までにご連絡ください。</p>
-      </details>
-    </div>
-  </div>
-</section>
-
-
-<section class="sec consult" id="consult" aria-labelledby="consult-title">
- <div class="wrap"><div class="sec-hd"><p class="eyebrow">受験生・保護者の方へ</p><h2 id="consult-title">今の勉強の悩みを<br>聞かせてください</h2><p class="lead">勉強の進め方、計画の立て方、志望校への不安。公式LINEで無料相談を受け付けています。今の学習状況に合うプランをご提案します。</p></div>
- <ol class="consult-steps"><li><b>01</b><h3>公式LINEを開く</h3><p>下のボタンからActifyの公式LINEへ進み、友だち追加してください。</p></li><li><b>02</b><h3>相談したいことを送る</h3><p>学年・志望校・今困っていることを、分かる範囲でお知らせください。</p></li><li><b>03</b><h3>プランを相談する</h3><p>学習状況に合うプランと料金をご案内します。ご希望の場合はオンラインで契約できます。</p></li></ol>
- <a class="btn primary line-cta" href="https://lin.ee/VX5DIdY" target="_blank" rel="noopener"><span>LINEで相談・お問い合わせ</span></a>
- <p class="note">LINEが別画面で開きます。ご質問は生徒ご本人・保護者の方、どちらからでもお送りいただけます。</p>
- <p class="consult-detail">対象学年や対応科目、授業時間、保護者への共有方法など、入会前に確認したいこともあわせてご相談ください。</p>
- <a class="text-link" href="#guide">まずはサービス資料を読む →</a>
- </div>
-</section>
-<!-- 資料 -->
-<section data-kun="guide" class="guide" id="guide" aria-labelledby="guide-title">
-  <div class="wrap in">
-    <div>
-      <p class="eyebrow">受験生・保護者の方へ</p>
-      <h2 id="guide-title">Actifyを資料で詳しく見る</h2>
-      <p class="lead">学習の進め方、合格実績、4つのプランと契約条件をまとめました。</p>
-    </div>
-    <div class="acts">
-      <a class="btn primary" href="actify-guide.pdf?v=202611-v2" target="_blank" rel="noopener">サービス資料を開く（PDF）</a>
-      <span class="info">2026年11月版・全18ページ・約9.5MB｜別のタブで開きます</span>
-      <a class="dl" href="actify-guide.pdf?v=202611-v2" download="Actify_サービスのご案内.pdf">PDFをダウンロードする</a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="ft-main">
-      <a class="logo" href="#top" aria-label="Actify トップへ"><img src="assets/site-01.png" alt="" width="196" height="151" loading="lazy"><img src="assets/site-05.png" alt="Actify" width="234" height="75" loading="lazy"></a>
-      <nav class="ft-nav" aria-label="フッターメニュー"><a href="#can">できること</a><a href="#week">1週間の流れ</a><a href="#coach">コーチの支援</a><a href="#results">合格実績</a><a href="#price">料金</a><a href="#faq">よくある質問</a></nav>
-    </div>
-    <div class="ft-bottom"><span>© Actify</span><span>写真は学習と授業のイメージです｜画面は開発中のイメージです</span></div>
-  </div>
-</footer>
-
-
-<div class="kun-dock" id="kun">
-  <div class="kun-bubble" id="kun-bubble" role="status" aria-live="polite" hidden>
-    <button class="kun-x" type="button" aria-label="吹き出しを閉じる">×</button>
-    <p class="kun-msg lines" id="kun-msg"><span>やあ！ぼくActifyくん</span><span>この塾のことを案内するね</span></p>
-    <nav class="kun-menu" id="kun-menu" aria-label="Actifyくんの案内" hidden><a href="#can">できることを見る</a><a href="#price">料金を見る</a><a href="https://lin.ee/VX5DIdY" target="_blank" rel="noopener" class="line-cta"><span>LINEで相談・お問い合わせ</span></a><a href="#guide">資料を見る</a></nav>
-  </div>
-  <button class="kun-btn" id="kun-btn" type="button" aria-expanded="false" aria-controls="kun-bubble" aria-label="Actifyくんの案内を開く"><img src="assets/site-22.webp" data-pose="sp-hello" alt="" width="320" height="320" class="on"><img src="assets/site-23.webp" data-pose="point" alt="" width="320" height="320"><img src="assets/site-24.webp" data-pose="sp-happy" alt="" width="320" height="320"><img src="assets/site-25.webp" data-pose="laptop" alt="" width="320" height="320"><img src="assets/site-26.webp" data-pose="pencil" alt="" width="320" height="320"><img src="assets/site-27.webp" data-pose="idea" alt="" width="320" height="320"><img src="assets/site-28.webp" data-pose="sp-cheer" alt="" width="320" height="320"><img src="assets/site-29.webp" data-pose="tablet" alt="" width="320" height="320"><img src="assets/site-30.webp" data-pose="thumbs" alt="" width="320" height="320"><img src="assets/site-31.webp" data-pose="magnifier" alt="" width="320" height="320"><img src="assets/site-32.webp" data-pose="wave" alt="" width="320" height="320"></button>
-</div>
-
-<div class="mbar">
-  <a class="p" href="#price">月額（税込）<br><b>33,000</b>円〜</a>
-  <a class="btn primary line-cta" href="https://lin.ee/VX5DIdY" target="_blank" rel="noopener"><span>LINEで相談・お問い合わせ</span></a>
-</div>
-
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <meta name="description" content="Actifyは大学受験のオンライン個別指導塾。学習計画、小テスト、個別授業とActifyくんで、授業のある日もない日も支えます。"><link rel="canonical" href="https://actify.moment-tokyo.jp/"><meta name="theme-color" content="#ffffff"><title>Actify｜今日の勉強が合格につながる</title>
+ <link rel="icon" href="/assets/mark.png"><link rel="preload" href="/assets/actify-jp-regular.woff" as="font" type="font/woff" crossorigin><link rel="preload" href="/assets/actify-jp-bold.woff" as="font" type="font/woff" crossorigin><link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/intro.css?v=3">
 <script>
-  // スマホのメニューの開閉
-  const btn = document.querySelector('.menu-btn'), nav = document.getElementById('mnav');
-  const set = open => { btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); nav.hidden = !open };
-  btn.addEventListener('click', () => set(nav.hidden));
-  nav.addEventListener('click', e => { if (e.target.closest('a')) set(false) });
-
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Actifyボードのノートパソコンは見えたときに出す
-  const kv = document.querySelector('.board-hd .kv');
-  if (kv && !calm && 'IntersectionObserver' in window) {
-    kv.classList.add('pre');
-    new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { kv.classList.add('in'); o.disconnect() } }), { threshold: .3 }).observe(kv);
-  }
-
-  // 常駐のActifyくん：画面の真ん中にある区切りに合わせてポーズと一言を変える
-  const SAY = {
-    top:     ['sp-hello',  ['やあ！ぼくActifyくん', 'この塾のことを案内するね']],
-    can:     ['point',     ['気になる支援を押すと', '説明まで飛べるよ']],
-    board:   ['laptop',    ['ぼくはこの', 'Actifyボードにいるよ']],
-    f1:      ['pencil',    ['やることが毎日', 'ひとつの画面にまとまるよ']],
-    f6:      ['idea',      ['問題は毎回ちがうから', '何回でも練習できるよ']],
-    f8:      ['sp-cheer',  ['ここがぼくの出番！', '勉強の相談に答えるよ']],
-    coach:   ['tablet',    ['ここからは人のサポート', '担当コーチがそばにいるよ']],
-    results: ['thumbs',    ['大学別の合格実績も', 'ここから確認できるよ']],
-    price:   ['thumbs',    ['授業の回数とサポートで', '4つのプランから選べるよ']],
-    faq:     ['magnifier', ['気になる質問を', '押してみてね']],
-    guide:   ['wave',      ['資料と相談の窓口があるよ', '気になることを聞いてね']],
-  };
-  const dock = document.getElementById('kun'), kb = document.getElementById('kun-btn'), bub = document.getElementById('kun-bubble');
-  const msg = document.getElementById('kun-msg'), menu = document.getElementById('kun-menu');
-  let cur = 'top', timer = 0, muted = false, pinned = false;
-  const showBubble = (withMenu, ms) => {
-    clearTimeout(timer);
-    menu.hidden = !withMenu; bub.hidden = false;
-    requestAnimationFrame(() => bub.classList.add('show'));
-    kb.setAttribute('aria-expanded', 'true');
-    if (ms) timer = setTimeout(hideBubble, ms);
-  };
-  const hideBubble = () => {
-    clearTimeout(timer); pinned = false;
-    bub.classList.remove('show'); kb.setAttribute('aria-expanded', 'false');
-    setTimeout(() => { if (!bub.classList.contains('show')) bub.hidden = true }, 250);
-  };
-  const say = key => {
-    const [pose, lines] = SAY[key] || SAY.top;
-    kb.querySelectorAll('img').forEach(i => i.classList.toggle('on', i.dataset.pose === pose));
-    msg.replaceChildren(...lines.map(t => Object.assign(document.createElement('span'), { textContent: t })));
-    if (!calm) { kb.classList.remove('hop'); void kb.offsetWidth; kb.classList.add('hop') }
-  };
-  kb.addEventListener('click', () => {
-    if (pinned) { hideBubble(); return }
-    pinned = true; say(cur); showBubble(true, 0);
-  });
-  bub.querySelector('.kun-x').addEventListener('click', () => { muted = true; hideBubble() });
-  menu.addEventListener('click', e => { if (e.target.closest('a')) hideBubble() });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bub.hidden) hideBubble() });
-
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const k = e.target.dataset.kun;
-      if (k === cur) return;
-      cur = k; say(k);
-      if (pinned) return;
-      if (k === 'price' || k === 'results') hideBubble();
-      else if (!muted) showBubble(false, 5000);
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    document.querySelectorAll('[data-kun]').forEach(el => io.observe(el));
-  }
-  // 最初のあいさつ（ヒーローの動きが終わるころ）
-  setTimeout(() => { if (!pinned && cur === 'top') showBubble(false, 6000) }, calm ? 300 : 2300);
+  (() => {
+    try {
+      const url = new URL(location.href);
+      const replay = url.searchParams.get('intro') === '1';
+      if (!('HTMLDialogElement' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches || document.visibilityState === 'hidden') return;
+      if (!replay) {
+        if (url.hash || (document.referrer && new URL(document.referrer).origin === url.origin)) return;
+        try { if (sessionStorage.getItem('actify:arrival:v2')) return; } catch {}
+      }
+      document.documentElement.dataset.actifyOpening = 'pending';
+      const art = document.createElement('link');
+      art.rel = 'preload';
+      art.as = 'image';
+      art.href = '/assets/actify-kun-opening.webp';
+      document.head.append(art);
+      setTimeout(() => {
+        if (document.documentElement.dataset.actifyOpening === 'pending') delete document.documentElement.dataset.actifyOpening;
+      }, 1000);
+    } catch {}
+  })();
 </script>
-</body>
-</html>
+<script src="/intro.js?v=3" defer></script>
+ <link rel="stylesheet" href="/home-reference.css">
+
+ <link rel="stylesheet" href="/type.css"><link rel="stylesheet" href="/grade-picker.css"><script src="/grade-picker.js" defer></script><script src="/site.js" defer></script></head>
+  <body class="home" data-page="/"><template id="actify-arrival-template">
+ <dialog class="actify-arrival" aria-labelledby="actify-arrival-copy">
+  <button class="actify-arrival__skip" type="button">スキップ <svg viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="m6 4 5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="actify-arrival__stack">
+   <div class="actify-arrival__stage" aria-hidden="true">
+    <svg class="actify-arrival__ribbon" viewBox="0 0 620 328" fill="none">
+     <path d="M82 253C189 257 432 128 535 65" stroke="#C0DAFC" stroke-width="1.4" stroke-linecap="round"/>
+     <path d="M162 282C295 250 467 149 574 45" stroke="#DBEAFF" stroke-width="1.1" stroke-linecap="round"/>
+     <path d="M529 45c3 12 9 19 22 22-13 3-19 10-22 23-3-13-10-20-22-23 12-3 19-10 22-22Z" fill="#0061EA"/>
+     <path d="M129 98c2 7 6 11 13 13-7 2-11 6-13 13-2-7-6-11-13-13 7-2 11-6 13-13Z" fill="#3F8BFA"/>
+    </svg>
+    <span class="actify-arrival__shadow"></span>
+    <img class="actify-arrival__character" src="/assets/actify-kun-opening.webp" width="640" height="750" alt="" decoding="async" draggable="false">
+   </div>
+   <div class="actify-arrival__brand">
+    <p class="actify-arrival__copy" id="actify-arrival-copy" tabindex="-1" autofocus>人も学びも進歩する</p>
+    <div class="actify-arrival__logo"><img src="/assets/mark.png" width="49" height="47" alt=""><img src="/assets/wordmark.png" width="112" height="32" alt="Actify"></div>
+   </div>
+  </div>
+ </dialog>
+</template>
+  <a class="skip" href="#main">本文へスキップ</a>
+  <header class="site-head"><div class="head-inner"><a class="logo" href="/" aria-label="Actify トップ"><img src="/assets/mark.png" width="49" height="47" alt=""><img src="/assets/wordmark.png" width="112" height="32" alt="Actify"></a>
+   <nav id="global-nav" class="global-nav" aria-label="サイトメニュー"><a href="/#reasons">選ばれる理由</a><a href="/trial/">体験・面談の流れ</a><a href="/parents/">保護者の方へ</a><a href="/guide/">受験情報</a><a href="/faq/">よくある質問</a><a class="mobile-nav-link" href="/plans/">コース・料金</a><a class="mobile-nav-link" href="/results/">合格実績</a></nav>
+   <a class="btn btn--primary header-cta" href="/consult/">無料学習相談</a>
+   <button type="button" class="menu-toggle" aria-controls="global-nav" aria-expanded="false"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 6h22M3 14h22M3 22h22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg><span>メニュー</span></button>
+  </div></header>
+
+  <main id="main" tabindex="-1"><section class="hero hero-native" aria-labelledby="main-heading">
+ <div class="hero-grid">
+  <div class="hero-copy">
+   <p class="hero-label">大学受験のオンライン個別指導塾</p>
+   <h1 id="main-heading">
+    <span class="sr-only">今日の勉強が合格につながる</span>
+    <img class="hero-handwriting" src="/assets/hero-handwriting.webp" alt="" width="1500" height="619" fetchpriority="high">
+   </h1>
+   <a class="btn btn--primary hero-button" id="hero-cta" href="/consult/"><img src="/assets/actify-kun-official.webp" width="70" height="79" alt="">無料学習相談を予約する<span class="hero-chevron" aria-hidden="true"></span></a>
+  </div>
+  <figure class="hero-visual">
+   <div class="hero-stage">
+    <picture class="hero-portrait"><source media="(max-width: 730px)" srcset="/assets/hero-student-640.webp 640w, /assets/hero-student.webp 1080w" sizes="(max-width: 450px) 280px, 390px"><img src="/assets/hero-student.webp" alt="ノートを持つ生徒のイメージ" width="1080" height="1080" fetchpriority="high"></picture>
+    <img class="hero-mascot" src="/assets/actify-kun-official.webp" alt="Actifyくん" width="400" height="400">
+    <div class="hero-red" aria-label="親子で学べる 三者面談 実施中"><span>親子で学べる</span><strong>三者面談</strong><b>実施中！</b></div>
+    <a class="hero-tablet" href="/learning/board/" aria-label="Actifyボードの画面を見る">
+     <div class="hero-tablet-inner" aria-hidden="true">
+      <div class="tablet-side"><div class="tablet-logo"><img src="/assets/mark.png" alt="">Actify</div><div class="tablet-nav active">⌂　ホーム</div><div class="tablet-nav">□　予定</div><div class="tablet-nav">▥　記録</div><div class="tablet-nav">◯　AI相談</div><div class="tablet-nav">□　資料</div></div>
+      <div class="tablet-content">
+       <div class="tablet-greeting"><div><strong>今日の学習</strong><small>今日の予定は6件、のこり2件です</small></div><div class="tablet-time"><small>今日の勉強</small><b>3時間20分</b></div></div>
+       <div class="tablet-cols">
+        <div class="tablet-left"><div class="tablet-block"><small>いまやる課題</small><b>英語　長文読解</b><span>目安の時間　40分</span><div class="tablet-demo-buttons"><i>▷ 始める</i><i>✓ 完了</i></div></div>
+        <div class="tablet-block tablet-next"><b>今日のほかの予定</b><span>19:00　数学　数列</span></div></div>
+        <div class="tablet-block tablet-trend"><b>参考書の進み</b><div>英単語 <em>16/20</em><hr style="--prog:80%"></div><div>英文解釈 <em>6/12</em><hr style="--prog:50%"></div><div>古文単語 <em>9/12</em><hr style="--prog:75%"></div><img src="/assets/actify-kun-official.webp" alt="" width="400" height="400"></div>
+       </div>
+      </div>
+     </div>
+    </a>
+   </div>
+
+  </figure>
+ </div>
+</section>
+<section class="section reasons-section" id="reasons" aria-labelledby="reasons-title">
+ <div class="wrap">
+  <div class="reasons-heading"><h2 id="reasons-title">Actifyが選ばれる4つの理由</h2></div>
+  <div class="reasons">
+   <article class="reason">
+    <div class="reason-copy"><div class="reason-head"><span class="reason-index" aria-hidden="true">01</span><h3>毎日何をやるか<span>わかる</span></h3></div><p>志望校と今の学力をもとに教材と期限を決め、今日やることまでActifyボードにまとめます。</p><a class="editorial-link" href="/learning/board/">学習画面を見る</a></div>
+    <figure class="reason-art reason-board"><img class="" src="/assets/board-desktop.webp" alt="教材、課題、進捗をまとめたActifyボードの画面例" loading="lazy" decoding="async"></figure>
+   </article>
+   <article class="reason">
+    <div class="reason-copy"><div class="reason-head"><span class="reason-index" aria-hidden="true">02</span><h3>学んだらすぐ<span>アウトプット</span></h3></div><p>勉強した範囲を小テストで確認。解けなかった問題を記録し、復習するところまでつなげます。</p><a class="editorial-link" href="/learning/practice/">小テストと復習の流れを見る</a></div>
+    <figure class="reason-art reason-practice"><img class="" src="/assets/world-history-quiz-page-01.webp" alt="実際の世界史チェックテストの紙面" loading="lazy" decoding="async"></figure>
+   </article>
+   <article class="reason">
+    <div class="reason-copy"><div class="reason-head"><span class="reason-index" aria-hidden="true">03</span><h3>つまずきに合わせた<span>個別授業</span></h3></div><p>講師が学習記録を確認し、つまずいた問題をオンライン授業で一緒に解き直します。</p><a class="editorial-link" href="/learning/lessons/#class">個別授業を見る</a></div>
+    <figure class="reason-art reason-coach"><img class="" src="/assets/coach-session.webp" alt="オンラインで個別授業を受ける学習風景のイメージ" loading="lazy" decoding="async"></figure>
+   </article>
+   <article class="reason">
+    <div class="reason-copy"><div class="reason-head"><span class="reason-index" aria-hidden="true">04</span><h3>パーソナルAIが<span>伴走</span></h3></div><p>予定や進捗をもとに、Actifyくんへ学習の相談ができます。計画の見直しは担当コーチが行います。</p><a class="editorial-link" href="/learning/lessons/#ai">Actifyくんを見る</a></div>
+    <figure class="reason-art reason-ai"><img class="" src="/assets/actify-kun-official.webp" alt="Actifyくん" loading="lazy" decoding="async"></figure>
+   </article>
+  </div>
+ </div>
+</section>
+<div class="newsband"><div class="wrap"><strong>お知らせ</strong><a href="/results/"><time datetime="2026-03-10">2026.03.10</time>2026年度入試の合格実績（速報）</a><a href="/materials/">サービス案内を見る</a></div></div>
+
+<section class="section home-proof" id="results" aria-labelledby="results-heading">
+ <div class="wrap home-proof-grid">
+  <div class="home-proof-copy"><p class="eyebrow">2026年3月10日速報</p><h2 id="results-heading">2026年度入試<br>合格実績<span class="results-scope">（関連サービス含む）</span></h2><a class="btn btn--outline" href="/results/">大学別の実績を見る</a></div>
+  <div class="home-proof-panel">
+   <dl class="main-metrics"><div><dt>東京大学</dt><dd><strong>2</strong><span>名</span></dd></div><div><dt>早慶上智</dt><dd><strong>33</strong><span>名</span></dd></div><div><dt>GMARCH</dt><dd><strong>54</strong><span>名</span></dd></div></dl>
+   <a class="home-icon-link" href="/voices/">合格者の声のご案内 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+ </div>
+</section>
+
+<section class="section" aria-labelledby="grades-heading"><div class="wrap">
+ <div class="section-heading"><div><p class="eyebrow">学年別のご案内</p><h2 id="grades-heading">今の学年から<br>受験までを考える</h2></div><p>学校や部活、受験までの時間に合わせて<br class="desktop-only">最初に取り組むことを整理します。</p></div>
+ <div class="grade-picker grade-picker--home" data-grade-picker data-name="home-grade">
+  <nav class="pick-tabs" aria-label="学年を選ぶ"><a class="pick-tab pick-tab--first" id="home-grade-tab-first" href="/grades/#first" data-grade-tab="first" data-active><span class="pick-abbr">高1</span><span class="pick-sub">勉強の土台をつくる</span></a><a class="pick-tab pick-tab--second" id="home-grade-tab-second" href="/grades/#second" data-grade-tab="second"><span class="pick-abbr">高2</span><span class="pick-sub">受験勉強を始める</span></a><a class="pick-tab pick-tab--third" id="home-grade-tab-third" href="/grades/#third" data-grade-tab="third"><span class="pick-abbr">高3・既卒</span><span class="pick-sub">志望校対策を進める</span></a></nav>
+
+   <section class="pick-panel pick-panel--first" id="home-grade-panel-first" data-grade-panel="first">
+    <div class="pick-copy"><p class="eyebrow">高校1年生</p><h3>勉強の土台をつくる</h3><p>授業と部活がある日も続けられるように、英語・数学を中心に1週間の学習の習慣をつくります。</p><ul class="pick-points"><li>学校の予習・復習</li><li>英数のつまずき確認</li><li>学習時間を確保</li></ul><a class="btn btn--primary" href="/grades/#first">高1の詳しい案内を見る</a></div>
+    <figure class="pick-photo"><img src="/assets/study-together.webp" width="640" height="430" alt="" loading="lazy" decoding="async"></figure>
+   </section>
+   <section class="pick-panel pick-panel--second" id="home-grade-panel-second" data-grade-panel="second">
+    <div class="pick-copy"><p class="eyebrow">高校2年生</p><h3>受験勉強を始める</h3><p>気になる大学の受験科目を確認し、今やるべき基礎から決めます。模試に向けて、次の目標を立てましょう。</p><ul class="pick-points"><li>志望校候補を整理</li><li>主要科目の基礎</li><li>次の模試への計画</li></ul><a class="btn btn--primary" href="/grades/#second">高2の詳しい案内を見る</a></div>
+    <figure class="pick-photo"><img src="/assets/campus/grade-640.webp" width="640" height="430" alt="" loading="lazy" decoding="async"></figure>
+   </section>
+   <section class="pick-panel pick-panel--third" id="home-grade-panel-third" data-grade-panel="third">
+    <div class="pick-copy"><p class="eyebrow">高校3年生・既卒生</p><h3>志望校対策を進める</h3><p>過去問を解いて、時間切れと知識不足を切り分けます。入試の日から逆算し、点につながる復習を優先します。</p><ul class="pick-points"><li>過去問から課題を発見</li><li>復習の優先順位</li><li>本番までの計画</li></ul><a class="btn btn--primary" href="/grades/#third">高3・既卒の詳しい案内を見る</a></div>
+    <figure class="pick-photo"><img src="/assets/grade-last.webp" width="640" height="430" alt="" loading="lazy" decoding="async"></figure>
+   </section>
+ </div>
+</div></section>
+
+<section class="section parent-feature" aria-labelledby="parents-heading">
+ <div class="wrap split">
+  <figure class="figure"><img class="" src="/assets/parent-meeting-editorial.webp" alt="生徒と保護者が自宅で資料を見ながら学習について話すイメージ" loading="lazy" decoding="async"></figure>
+  <div><p class="eyebrow">保護者の方へ</p><h2 id="parents-heading">これからの勉強を<br>親子で話せる場所</h2><p class="lede">今の学習状況を整理し、伸ばすべき科目や家での勉強の進め方を一緒に考えます。</p>
+   <ul class="home-parent-recap" aria-label="面談で話すこと"><li>いまの学習状況</li><li>志望校と目標</li><li>これからの学習方針</li></ul>
+   <div class="cluster"><a class="btn btn--outline" href="/parents/">保護者の方へのご案内</a><a class="home-icon-link" href="/trial/">体験・面談の流れ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+ </div>
+</section>
+
+<section class="section home-course" aria-labelledby="plans-heading"><div class="wrap home-course-grid">
+ <div><p class="eyebrow">コースと料金</p><h2 id="plans-heading">必要なサポートを選ぶ</h2><p class="lede">学習をどう進めたいかに合わせて、授業の頻度やサポートが異なる5つのプランを用意しています。</p></div>
+ <div class="home-course-paths">
+  <a href="/plans/#plan-study"><span>日々の勉強から</span><strong>計画から支える</strong><small>フル・合格実現・ライト</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="/plans/#plan-exam"><span>目的に合わせて</span><strong>演習・自走</strong><small>直前期徹底演習・自走コース</small><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a class="home-icon-link home-course-compare" href="/plans/#full-comparison">5プランの料金・サポートを比較 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+ </div>
+</div></section>
+
+<section class="section home-guide" aria-labelledby="media-heading"><div class="wrap">
+ <div class="section-heading"><div><p class="eyebrow">大学受験の情報メディア</p><h2 id="media-heading">Actify 受験ナビ</h2></div><a class="home-icon-link home-guide-all" href="/guide/">記事をすべて見る <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ <div class="home-articles"><a class="home-story home-story--lead" href="/guide/study-plan/"><img src="/assets/editorial/study-plan.webp" alt="" width="640" height="426" loading="lazy" decoding="async"><div><small>勉強法</small><h3>志望校から逆算する学習計画</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a><a class="home-story " href="/guide/english-reading/"><img src="/assets/editorial/english-reading.webp" alt="" width="640" height="426" loading="lazy" decoding="async"><div><small>科目別対策</small><h3>英語長文の復習は何をする？</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a><a class="home-story " href="/guide/mock-exam-review/"><img src="/assets/editorial/mock-exam-review.webp" alt="" width="640" height="426" loading="lazy" decoding="async"><div><small>勉強法</small><h3>模試の結果を次の勉強に生かす</h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div></a></div>
+ <nav class="home-guide-topics" aria-label="記事ジャンル"><a href="/guide/category/study-methods/">勉強法</a><a href="/guide/category/subjects/">科目別対策</a><a href="/guide/category/universities/">大学別対策</a><a href="/guide/category/admissions/">入試の基礎</a><a href="/guide/category/parents/">保護者向け</a></nav>
+</div></section>
+
+<section class="section home-faq" aria-labelledby="faq-heading"><div class="wrap home-faq-grid">
+ <div><p class="eyebrow">入塾の前に</p><h2 id="faq-heading">よくある質問</h2><p class="lede">オンライン授業や日々の学習、面談について。</p></div>
+ <div class="home-faq-list"><details><summary>志望校が決まっていなくても相談できますか？</summary><p>はい。関心のある分野や今の学習状況を一緒に整理し、これから取り組むことを考えます。</p></details><details><summary>授業がない日は何をしますか？</summary><p>Actifyボードで課題と範囲を確認し、自習を進めます。小テストや学習記録で分かったつまずきは、次の復習や個別授業につなげます。</p></details><details><summary>コースごとの違いは何ですか？</summary><p>授業の頻度や、学習計画・質問対応・添削など、受けられるサポートが異なります。</p></details><a class="home-icon-link" href="/faq/">よくある質問をすべて見る <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+</div></section>
+<section class="section join"><div class="wrap join-inner">
+ <div><p class="eyebrow">無料学習相談</p><h2>まずは今の悩みから</h2><p>勉強の進め方や、志望校に向けて今やるべきことを一緒に整理します。</p><a class="btn btn--primary" href="/consult/">無料学習相談を予約する</a></div>
+ <img class="join-robot" src="/assets/actify-kun-official.webp" alt="" loading="lazy" decoding="async">
+</div></section></main>
+  <footer class="site-foot"><div class="wrap foot-inner">
+   <div class="foot-brand"><a class="logo" href="/" aria-label="Actify トップ"><img src="/assets/mark.png" width="49" height="47" alt=""><img src="/assets/wordmark.png" width="112" height="32" alt="Actify"></a><p>大学受験のオンライン個別指導塾</p></div>
+   <div class="foot-links"><ul><li><a href="/learning/">指導の仕組み</a></li><li><a href="/plans/">コース・料金</a></li><li><a href="/results/">合格実績</a></li><li><a href="/voices/">合格者の声</a></li><li><a href="/grades/">学年別のご案内</a></li></ul><ul><li><a href="/parents/">保護者の方へ</a></li><li><a href="/trial/">体験・面談の流れ</a></li><li><a href="/consult/">無料学習相談</a></li><li><a href="/materials/">サービス資料</a></li><li><a href="/guide/">Actify 受験ナビ</a></li></ul><ul><li><a href="/faq/">よくある質問</a></li><li><a href="/company/">運営会社</a></li><li><a href="/contact/">お問い合わせ</a></li><li><a href="/privacy/">プライバシーポリシー</a></li><li><a href="/legal/">ご契約前のご確認</a></li></ul></div>
+   <div class="foot-bottom"><small>© moment株式会社</small><a href="#main">ページ上部へ戻る</a></div>
+  </div></footer>
+  <aside class="mobile-consult" id="mobile-consult" inert aria-hidden="true"><a class="btn btn--primary" href="/consult/">無料学習相談を予約する</a></aside>
+  </body></html>

@@ -1,0 +1,37 @@
+/* Japanese-first type and stable line wrapping across phone and desktop. */
+@font-face{font-family:Actify JP;src:url(/assets/actify-jp-regular.woff) format("woff");font-weight:400 500;font-display:optional}
+@font-face{font-family:Actify JP;src:url(/assets/actify-jp-bold.woff) format("woff");font-weight:600 900;font-display:optional}
+:root{scrollbar-gutter:stable;--font:"Actify JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+body{font-family:var(--font);font-size:16px;line-height:1.76;line-break:strict;word-break:normal;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+h1,h2,h3,h4{letter-spacing:0;font-weight:700;line-height:1.28;overflow-wrap:normal;word-break:normal}
+h1{font-size:clamp(30px,4.6vw,57px)}h2{font-size:clamp(28px,3.65vw,47px)}h3{font-size:clamp(20px,2.33vw,31px)}
+strong,b,summary{font-weight:700}
+.global-nav a,.eyebrow,.editorial-link,.btn{font-weight:700}
+.global-nav a{font-size:clamp(13px,1.14vw,16px);letter-spacing:0}
+.site-head--guide .global-nav a[aria-current]{text-decoration:none}
+.mobile-nav-link{display:none}
+.table-wrap{max-width:100%;overscroll-behavior-inline:contain;scrollbar-width:thin}
+.table-wrap td,.table-wrap th{line-height:1.6}
+.results-scope{display:block;color:var(--muted);font-size:clamp(14px,1.4vw,18px);line-height:1.45;font-weight:400;letter-spacing:0;margin-top:9px}
+.hero-red span{font-size:clamp(11px,1.55vw,23px);font-size:12cqw}
+.hero-red strong{font-size:clamp(20px,2.45vw,39px);font-size:21.5cqw}
+.hero-red b{font-size:clamp(17px,2.1vw,32px);font-size:17.8cqw}
+.hero-red,.hero-button,.tablet-content{font-family:var(--font)}
+#results .section-heading{margin-bottom:clamp(24px,3vw,43px)}
+.media-page,.media-wrap{font-family:var(--font)}
+@media(max-width:970px){.global-nav a{font-size:15px}.global-nav.is-open .mobile-nav-link{display:flex}}
+@media(max-width:730px){
+ .page-hero h1{font-size:clamp(29px,8vw,38px)}
+ .home .head-inner .logo img:last-child{width:77px}
+ .hero-native .hero-label{letter-spacing:0}
+ .hero-native .hero-visual{margin-bottom:3px}
+ .hero-native .hero-red span{font-size:12.2cqw}.hero-native .hero-red strong{font-size:21cqw}
+ .hero-native .hero-button{white-space:nowrap;padding-right:11px}
+ .results-scope{margin-top:6px}
+}
+@media(max-width:350px){
+ .home .head-inner .logo img:last-child{width:65px}
+ .hero-native .hero-button{font-size:clamp(13px,4.55vw,16px);padding-left:52px}
+ .hero-native .hero-button img{width:43px;left:9px}
+ .reason-copy h3{font-size:clamp(16px,5vw,18px)}
+}
