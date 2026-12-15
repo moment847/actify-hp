@@ -518,3 +518,6 @@
 .media-inline-link span{display:block;color:#38516d}
 .media-inline-link a,.media-topic-steps a{color:#0052cc;font-weight:700;text-decoration:underline;text-underline-offset:.22em}
 @media(max-width:640px){.media-topic-index{padding:14px 15px;gap:4px 12px}.media-topic-steps ol{padding-inline-start:22px}.media-topic-steps li{padding-inline-start:5px}}
+
+.media-article .study-guide-more{max-width:890px;margin:32px auto 0;border-top:1px solid #dce6f3;padding-top:20px}
+.study-guide-more .media-link{display:inline-block;text-underline-offset:.25em;text-decoration:underline;line-height:1.75}

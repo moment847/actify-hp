@@ -410,3 +410,20 @@ body[data-page="/faq/"] .camp-questions{max-width:none}
  .camp-spread-row{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
  .camp-spread-copy h3{font-size:17px}
 }
+
+.study-example{scroll-margin-top:90px}
+.study-example h2 span{display:inline-block}
+@media(max-width:479px){
+ .study-example .camp-table tbody th{font-size:clamp(13px,3.5vw,15px);padding-inline:5px}
+ .study-example .camp-table:not(.camp-plan-desktop .camp-table) th:first-child{width:31%}
+}
+.study-example .camp-table td,.study-example .camp-table thead th:last-child{text-align:left;line-height:1.8}
+.study-example .camp-table td{padding-block:18px}
+.study-example .camp-section-head p{max-width:48em}
+.study-example .study-next{display:flex;flex-wrap:wrap;column-gap:2em;margin-top:7px;align-items:start}
+.study-next .camp-textlink{font-size:clamp(14px,1.3vw,17px)}
+@media(max-width:730px){
+ .study-example .camp-table td{padding:13px 11px}
+ .study-example .camp-section-head h2{font-size:clamp(23px,6vw,31px);text-wrap:balance}
+ body:is([data-page="/learning/"],[data-page="/grades/"],[data-page="/learning/lessons/"]) .camp-focus h1{font-size:clamp(28px,9vw,49px)}
+}
