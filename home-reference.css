@@ -247,3 +247,11 @@
  .home-guide-topics{gap:0 13px}
 }
 @media(prefers-reduced-motion:reduce){.home-icon-link svg{transition:none}}
+
+.home .reasons-heading{margin-bottom:clamp(16px,2vw,26px)}
+.home .reasons-intro{margin:0 auto clamp(24px,3.4vw,48px);max-width:50em;font-size:clamp(15px,1.22vw,17px);line-height:1.95;text-align:center;text-wrap:pretty}
+@media(max-width:359px){.home .reasons-heading h2{font-size:6.25vw}}
+@media(max-width:920px){
+ .home .reasons-intro{max-width:42em;text-align:left}
+ .home .reasons-intro br{display:none}
+}
